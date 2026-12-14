@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="light">
   <title>Digital Asset Management | Repository Explorer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=mermaid-1">
-  <script src="./snapshot.js?v=portfolio-1"></script>
-  <script type="module" src="./app.js?v=hard-breaks-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=portfolio-view-1">
+  <script src="./snapshot.js?v=portfolio-view-1"></script>
+  <script type="module" src="./app.js?v=portfolio-view-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to results</a>
@@ -39,7 +39,7 @@
         </div>
       </aside>
       <section class="collection" aria-label="Repository results">
-        <div class="collection-toolbar"><div class="kind-switch" role="group" aria-label="Choose item type"><button class="kind active" data-kind="all" aria-pressed="true">All items <span id="all-count">0</span></button><button class="kind" data-kind="tasks" aria-pressed="false">Tasks <span id="tasks-count">0</span></button><button class="kind" data-kind="files" aria-pressed="false">Files <span id="files-count">0</span></button></div><div class="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="default">Repository order</option><option value="name">Name A–Z</option><option value="updated">Recently updated</option></select></div></div>
+        <div class="collection-toolbar"><div class="kind-switch" role="group" aria-label="Choose item type"><button class="kind active" data-kind="all" aria-pressed="true">All items <span id="all-count">0</span></button><button class="kind" data-kind="tasks" aria-pressed="false">Tasks <span id="tasks-count">0</span></button><button class="kind" data-kind="files" aria-pressed="false">Files <span id="files-count">0</span></button><button class="kind" data-kind="portfolio" aria-pressed="false">Portfolio <span id="portfolio-count">0</span></button></div><div class="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="default">Repository order</option><option value="name">Name A–Z</option><option value="updated">Recently updated</option></select></div></div>
         <div class="results-heading"><p id="result-count" aria-live="polite"></p><span class="preview-hint">Select an item to preview</span></div>
         <div id="results" class="results" tabindex="-1"></div>
         <div id="empty" class="empty-state" hidden><div class="empty-icon" aria-hidden="true">⌕</div><h2>No matching items</h2><p>Try fewer keywords or reset the filters to see the whole repository.</p><button id="empty-reset" class="primary-button">Reset search and filters</button></div>
