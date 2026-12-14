@@ -131,32 +131,36 @@ async function refresh(){
 function safeLink(href){try{const u=new URL(href,repoUrl+'/blob/main/');return /^https?:$/.test(u.protocol)?u.href:'#';}catch{return '#';}}
 function inlineMarkdown(text,allowLinks=true){
  const source=String(text??'');
- const tokens=/`([^`]+)`|\[([^\]\n]+)\]\((?:<([^<>\n]+)>|((?:[^\s()<>]+|\([^()\s]*\))+))(?:[ \t]+(?:"([^"\n]*)"|'([^'\n]*)'|\(([^()\n]*)\)))?[ \t]*\)|\*\*([^*\n]+)\*\*/g;
+ const plain=value=>escapeHtml(value.replace(/\n/g,' '));
+ const tokens=/`([^`]+)`|\[([^\]\n]+)\]\((?:<([^<>\n]+)>|((?:[^\s()<>]+|\([^()\s]*\))+))(?:[ \t]+(?:"([^"\n]*)"|'([^'\n]*)'|\(([^()\n]*)\)))?[ \t]*\)|\*\*([^*]+)\*\*|((?: {2,}|\\)\n|<[bB][rR][ \t]*\/?>)|^[ \t]*(https?:\/\/[^\s<>\\]+)(?=[ \t]*(?:\\?\n|$|<[bB][rR][ \t]*\/?>))/gm;
  let output='',cursor=0;
  for(const match of source.matchAll(tokens)){
-  output+=escapeHtml(source.slice(cursor,match.index));
-  const [full,code,label,angleUrl,url,doubleTitle,singleTitle,parenTitle,bold]=match;
-  if(code!==undefined)output+=`<code>${escapeHtml(code)}</code>`;
+  output+=plain(source.slice(cursor,match.index));
+  const [full,code,label,angleUrl,url,doubleTitle,singleTitle,parenTitle,bold,hardBreak,bareUrl]=match;
+  if(code!==undefined)output+=`<code>${escapeHtml(code.replace(/\n/g,' '))}</code>`;
   else if(label!==undefined&&allowLinks){
    const title=doubleTitle??singleTitle??parenTitle;
    const titleAttr=title===undefined?'':` title="${escapeHtml(title)}"`;
    output+=`<a href="${escapeHtml(safeLink((angleUrl??url).replaceAll('&amp;','&')))}"${titleAttr} target="_blank" rel="noopener noreferrer">${inlineMarkdown(label,false)}</a>`;
   }else if(bold!==undefined)output+=`<strong>${inlineMarkdown(bold,allowLinks)}</strong>`;
-  else output+=escapeHtml(full);
+  else if(hardBreak!==undefined)output+='<br>';
+  else if(bareUrl!==undefined&&allowLinks)output+=`<a href="${escapeHtml(safeLink(bareUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bareUrl)}</a>`;
+  else output+=plain(full);
   cursor=match.index+full.length;
  }
- return output+escapeHtml(source.slice(cursor));
+ return output+plain(source.slice(cursor));
 }
 function markdown(text){
- const lines=String(text).split(/\r?\n/);let output='',paragraph=[],list=false,code=null,language='';
- const flush=()=>{if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join(' '))}</p>`;paragraph=[];}if(list){output+='</ul>';list=false;}};
+ const lines=String(text).split(/\r\n?|\n/);let output='',paragraph=[],list=false,code=null,language='';
+ const flush=()=>{if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join('\n'))}</p>`;paragraph=[];}if(list){output+='</ul>';list=false;}};
  for(const line of lines){
   if(/^```/.test(line)){flush();if(code!==null){const source=escapeHtml(code.join('\n'));output+=language==='mermaid'?`<figure class="diagram"><div class="diagram-canvas" role="img" aria-label="Mermaid diagram"></div><details class="diagram-source"><summary>Diagram source</summary><pre><code>${source}</code></pre></details></figure>`:`<pre><code>${source}</code></pre>`;code=null;}else{code=[];language=line.slice(3).trim().toLowerCase();}continue;}
   if(code!==null){code.push(line);continue;}
   const heading=line.match(/^(#{1,6})\s+(.+)/);if(heading){flush();const level=Math.min(4,heading[1].length+1);output+=`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`;continue;}
-  if(/^\s*[-*]\s+/.test(line)){if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join(' '))}</p>`;paragraph=[];}if(!list){output+='<ul>';list=true;}output+=`<li>${inlineMarkdown(line.replace(/^\s*[-*]\s+/,''))}</li>`;continue;}
-  const bareUrl=line.trim().match(/^https?:\/\/[^\s]+$/i);
-  if(bareUrl){flush();output+=`<p><a href="${escapeHtml(safeLink(bareUrl[0]))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bareUrl[0])}</a></p>`;continue;}
+  if(/^\s*[-*]\s+/.test(line)){if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join('\n'))}</p>`;paragraph=[];}if(!list){output+='<ul>';list=true;}output+=`<li>${inlineMarkdown(line.replace(/^\s*[-*]\s+/,''))}</li>`;continue;}
+  const bareUrl=line.trim().match(/^https?:\/\/[^\s<>\\]+$/i);
+  const endsWithBreak=value=>/(?: {2,}|\\|<br[ \t]*\/?>)$/i.test(value??'');
+  if(bareUrl&&!endsWithBreak(line)&&!endsWithBreak(paragraph.at(-1))){flush();output+=`<p><a href="${escapeHtml(safeLink(bareUrl[0]))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bareUrl[0])}</a></p>`;continue;}
   if(!line.trim()){flush();continue;}if(list){output+='</ul>';list=false;}paragraph.push(line);
  }
  flush();if(code!==null)output+=`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`;return output;
