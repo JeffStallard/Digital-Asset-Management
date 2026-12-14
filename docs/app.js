@@ -10,7 +10,9 @@ const pathUrl = (base,path) => base + path.split('/').map(encodeURIComponent).jo
 const sizeLabel = n => n < 1000 ? `${n} B` : n < 1e6 ? `${(n/1000).toFixed(1)} KB` : `${(n/1e6).toFixed(1)} MB`;
 const dateLabel = v => v ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(new Date(v)) : '';
 const isTextFile = path => /\.(md|markdown|txt|csv|tsv|json|ya?ml|xml|html?|css|js|mjs|ts|py|svg|ini|toml|rst)$/i.test(path) || /(^|\/)(license|notice|makefile)$/i.test(path);
-const isSiteFile = path => /^(docs\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
+const isPortfolioFile = path => path.startsWith('docs/Portfolio/');
+const isSiteFile = path => !isPortfolioFile(path) && /^(docs\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
+const folderLabel = folder => folder==='docs/Portfolio'||folder.startsWith('docs/Portfolio/')?folder.slice('docs/'.length):folder;
 const fileType = path => ({md:'Markdown',markdown:'Markdown',csv:'CSV',tsv:'TSV',json:'JSON',pdf:'PDF',docx:'Word',doc:'Word',xlsx:'Excel',xls:'Excel',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Image',svg:'Image',txt:'Text'})[path.split('.').pop().toLowerCase()] || path.split('.').pop().toUpperCase();
 const fileSummary = file => {
   if(file.path==='README.md')return 'Repository purpose, project phases, and guidance for managing the work.';
@@ -54,7 +56,7 @@ function renderFilters(){
  const types=[...new Set(files.map(f=>f.type))].sort();
  $('#file-types').innerHTML=types.map(type=>`<label class="filter-option"><span><input type="checkbox" name="file-type" value="${escapeHtml(type)}" ${state.types.has(type)?'checked':''}> ${escapeHtml(type)}</span><span class="count">${files.filter(f=>f.type===type).length}</span></label>`).join('')||'<p class="coverage">No files yet.</p>';
  const folders=[...new Set(files.map(f=>f.folder))].sort();
- $('#folder').innerHTML='<option value="all">All folders</option>'+folders.map(f=>`<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+ $('#folder').innerHTML='<option value="all">All folders</option>'+folders.map(f=>`<option value="${escapeHtml(f)}">${escapeHtml(folderLabel(f))}</option>`).join('');
  $('#folder').value=folders.includes(state.folder)?state.folder:'all';if($('#folder').value!==state.folder)state.folder='all';
 }
 function highlight(text){
@@ -79,7 +81,7 @@ function filteredItems(){
 }
 function card(item){
  const task=item.kind==='task',status=task?(item.state==='closed'?'Closed':'Open'):item.type;
- const sub=task?`Issue #${item.number}`:item.folder;
+ const sub=task?`Issue #${item.number}`:folderLabel(item.folder);
  const summary=task?(item.details||'Open this task to see its tracking details and GitHub discussion.'):item.summary;
  return `<button class="item" data-key="${escapeHtml(item.key)}" aria-label="Preview ${escapeHtml(item.title)}"><span class="item-icon ${task?'task '+(item.state==='closed'?'closed':''):''}">${svg(task?(item.state==='closed'?'closed':'task'):'file')}</span><span class="item-text"><span class="item-top">${task?'PROJECT TASK':'REPOSITORY FILE'}<span aria-hidden="true">/</span>${escapeHtml(sub)}</span><h3>${highlight(item.title)}</h3><p>${highlight(summary)}</p></span><span class="item-side"><span class="pill ${task?item.state:''}">${status}</span><span class="item-date">${task?`Updated ${dateLabel(item.updatedAt)}`:sizeLabel(item.size||0)}</span></span></button>`;
 }
@@ -96,7 +98,7 @@ function render(){
  $('#state-filter').disabled=state.kind==='files';
  const results=filteredItems();$('#results').innerHTML=results.map(card).join('');$('#empty').hidden=results.length>0;
  $('#result-count').textContent=`${results.length} ${results.length===1?'item':'items'}${state.query?` matching “${state.query}”`:''}`;
- $('#coverage').textContent='Search includes issue descriptions and supported text file content. PDF and Office files are searchable by name. Website source files are excluded.'+(partialWarnings.length?' '+partialWarnings.join(' '):'');
+ $('#coverage').textContent='Search includes issue descriptions and supported text file content. PDF and Office files are searchable by name. Portfolio files are included; website source files are excluded.'+(partialWarnings.length?' '+partialWarnings.join(' '):'');
  saveLocation();
 }
 function reset(){state.kind='all';state.query='';state.taskState='all';state.types.clear();state.folder='all';state.sort='default';render();$('#search').focus();}
@@ -121,7 +123,7 @@ async function refresh(){
   const files=[];
   for(let i=0;i<entries.length;i+=6)files.push(...await Promise.all(entries.slice(i,i+6).map(readText)));
   const data={repository:window.REPOSITORY_SNAPSHOT.repository,capturedAt:new Date().toISOString(),files,tasks:issues.filter(i=>!i.pull_request).map(i=>({number:i.number,title:i.title,body:i.body||'',state:i.state,url:i.html_url,createdAt:i.created_at,updatedAt:i.updated_at,labels:i.labels.map(l=>typeof l==='string'?l:l.name)}))};
-  applyData(data);try{sessionStorage.setItem('dam-repository-data',JSON.stringify(data));}catch{}
+  applyData(data);try{sessionStorage.setItem('dam-repository-data-v2',JSON.stringify(data));}catch{}
   $('#connection').textContent=`Live repository data · Refreshed ${new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(data.capturedAt))}`;
  }catch(error){$('#connection').textContent=`Showing saved repository data from ${dateLabel(dataset.capturedAt)}. ${error.name==='AbortError'?'The connection timed out.':error.message+'.'} You can still browse and search.`;}
  finally{refreshing=false;$('#refresh').disabled=false;}
@@ -136,6 +138,8 @@ function markdown(text){
   if(code!==null){code.push(line);continue;}
   const heading=line.match(/^(#{1,6})\s+(.+)/);if(heading){flush();const level=Math.min(4,heading[1].length+1);output+=`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`;continue;}
   if(/^\s*[-*]\s+/.test(line)){if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join(' '))}</p>`;paragraph=[];}if(!list){output+='<ul>';list=true;}output+=`<li>${inlineMarkdown(line.replace(/^\s*[-*]\s+/,''))}</li>`;continue;}
+  const bareUrl=line.trim().match(/^https?:\/\/[^\s]+$/i);
+  if(bareUrl){flush();output+=`<p><a href="${escapeHtml(safeLink(bareUrl[0]))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bareUrl[0])}</a></p>`;continue;}
   if(!line.trim()){flush();continue;}if(list){output+='</ul>';list=false;}paragraph.push(line);
  }
  flush();if(code!==null)output+=`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`;return output;
@@ -174,7 +178,7 @@ async function openPreview(item){
   $('#preview-footer-note').textContent='Preview of the repository file.';
   const type=item.type,text=item.text||'';
   if(type==='Image'){$('#preview-body').innerHTML=`<img src="${escapeHtml(pathUrl(rawRoot,item.path))}" alt="${escapeHtml(item.title)}">`;}
-  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
+  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(isPortfolioFile(item.path)?pathUrl('./',item.path.slice('docs/'.length)):pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
   else if(text){
    if(type==='Markdown')$('#preview-body').innerHTML=markdown(text);
    else if(type==='CSV'||type==='TSV')$('#preview-body').innerHTML=csvPreview(text,type==='TSV'?'\t':',');
@@ -197,5 +201,5 @@ $('#close-preview').addEventListener('click',()=>$('#preview').close());$('#prev
 $('#preview').addEventListener('click',event=>{if(event.target!==$('#preview'))return;const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();});
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('#preview').open){event.preventDefault();$('#search').focus();}});
 let initial=window.REPOSITORY_SNAPSHOT;
-try{const cache=JSON.parse(sessionStorage.getItem('dam-repository-data'));if(cache?.repository?.owner===REPO.owner&&cache?.repository?.name===REPO.name&&Array.isArray(cache.files)&&Array.isArray(cache.tasks)&&cache.capturedAt>initial.capturedAt)initial=cache;}catch{}
+try{const cache=JSON.parse(sessionStorage.getItem('dam-repository-data-v2'));if(cache?.repository?.owner===REPO.owner&&cache?.repository?.name===REPO.name&&Array.isArray(cache.files)&&Array.isArray(cache.tasks)&&cache.capturedAt>initial.capturedAt)initial=cache;}catch{}
 applyData(initial);$('#connection').textContent=`Saved repository data · ${dateLabel(initial.capturedAt)}`;refresh();
