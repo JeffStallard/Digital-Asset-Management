@@ -1,9 +1,15 @@
-# Doc-Trak Online Help Sample
+# Online Help Samples
 
 ## Overview
 
 Customer-facing software documentation demonstrating
 content organization, procedural writing, and navigation.
 
-## Writing Sample
-https://help.lakeco.com/doctrak/2026
+## The Lake Companies
+[Doc-Trak 2026](https://help.lakeco.com/doctrak/2026)
+[Shop-Trak 2026](https://help.lakeco.com/shoptrak/2026)
+[Fact-Trak 2024](https://help.lakeco.com/facttrak/2024)
+
+## Infor
+[SyteLine 2026](https://docs.infor.com/csi/2026.10/en-us/csbiolh/default.html)
+
