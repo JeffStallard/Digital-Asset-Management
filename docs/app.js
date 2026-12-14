@@ -39,7 +39,7 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const fileName = p => p.split('/').pop();
 const titleForFile = p => fileName(p).replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
 const queryParams = new URLSearchParams(location.search);
-const state={kind:['all','tasks','files'].includes(queryParams.get('kind'))?queryParams.get('kind'):'all',query:queryParams.get('q')||'',taskState:['all','open','closed'].includes(queryParams.get('state'))?queryParams.get('state'):'all',types:new Set((queryParams.get('types')||'').split(',').filter(Boolean)),folder:queryParams.get('folder')||'all',sort:['default','name','updated'].includes(queryParams.get('sort'))?queryParams.get('sort'):'default'};
+const state={kind:['all','tasks','files','portfolio'].includes(queryParams.get('kind'))?queryParams.get('kind'):'all',query:queryParams.get('q')||'',taskState:['all','open','closed'].includes(queryParams.get('state'))?queryParams.get('state'):'all',types:new Set((queryParams.get('types')||'').split(',').filter(Boolean)),folder:queryParams.get('folder')||'all',sort:['default','name','updated'].includes(queryParams.get('sort'))?queryParams.get('sort'):'default'};
 let dataset=null,items=[],lastFocused=null,refreshing=false,partialWarnings=[];
 
 function buildItems(data){
@@ -51,7 +51,7 @@ function applyData(data){dataset=data;items=buildItems(data);renderFilters();ren
 function renderFilters(){
  const tasks=items.filter(x=>x.kind==='task'),files=items.filter(x=>x.kind==='file');
  $('#total-tasks').textContent=tasks.length;$('#open-tasks').textContent=tasks.filter(x=>x.state==='open').length;$('#total-files').textContent=files.length;
- $('#all-count').textContent=items.length;$('#tasks-count').textContent=tasks.length;$('#files-count').textContent=files.length;
+ $('#all-count').textContent=items.length;$('#tasks-count').textContent=tasks.length;$('#files-count').textContent=files.length;const portfolioCount=$('#portfolio-count');if(portfolioCount)portfolioCount.textContent=files.filter(f=>isPortfolioFile(f.path)).length;
  $('#state-all-count').textContent=tasks.length;$('#state-open-count').textContent=tasks.filter(x=>x.state==='open').length;$('#state-closed-count').textContent=tasks.filter(x=>x.state==='closed').length;
  const types=[...new Set(files.map(f=>f.type))].sort();
  $('#file-types').innerHTML=types.map(type=>`<label class="filter-option"><span><input type="checkbox" name="file-type" value="${escapeHtml(type)}" ${state.types.has(type)?'checked':''}> ${escapeHtml(type)}</span><span class="count">${files.filter(f=>f.type===type).length}</span></label>`).join('')||'<p class="coverage">No files yet.</p>';
@@ -68,6 +68,7 @@ function filteredItems(){
  const terms=searchTerms(state.query);
  return items.filter(i=>{
   if(state.kind==='tasks'&&i.kind!=='task'||state.kind==='files'&&i.kind!=='file')return false;
+  if(state.kind==='portfolio'&&(i.kind!=='file'||!isPortfolioFile(i.path)))return false;
   if(i.kind==='task'&&state.taskState!=='all'&&i.state!==state.taskState)return false;
   if(i.kind==='file'&&state.types.size&&!state.types.has(i.type))return false;
   if(i.kind==='file'&&state.folder!=='all'&&i.folder!==state.folder)return false;
@@ -95,11 +96,15 @@ function render(){
  document.querySelectorAll('input[name="state"]').forEach(el=>el.checked=el.value===state.taskState);
  document.querySelectorAll('input[name="file-type"]').forEach(el=>el.checked=state.types.has(el.value));
  document.querySelectorAll('.kind').forEach(el=>{const active=el.dataset.kind===state.kind;el.classList.toggle('active',active);el.setAttribute('aria-pressed',active);});
- $('#state-filter').disabled=state.kind==='files';
+ $('#state-filter').disabled=state.kind==='files'||state.kind==='portfolio';
  const results=filteredItems();$('#results').innerHTML=results.map(card).join('');$('#empty').hidden=results.length>0;
  $('#result-count').textContent=`${results.length} ${results.length===1?'item':'items'}${state.query?` matching “${state.query}”`:''}`;
  $('#coverage').textContent='Search includes issue descriptions and supported text file content. PDF and Office files are searchable by name. Portfolio files are included; website source files are excluded.'+(partialWarnings.length?' '+partialWarnings.join(' '):'');
  saveLocation();
+}
+function selectKind(kind){
+ if(kind==='portfolio'){state.query='';state.taskState='all';state.types.clear();state.folder='all';}
+ state.kind=kind;
 }
 function reset(){state.kind='all';state.query='';state.taskState='all';state.types.clear();state.folder='all';state.sort='default';render();$('#search').focus();}
 async function fetchJson(url){
@@ -210,10 +215,10 @@ async function openPreview(item){
  await renderDiagrams($('#preview-body'));
 }
 $('#search').addEventListener('input',event=>{state.query=event.target.value;render();});
-document.querySelectorAll('.kind').forEach(button=>button.addEventListener('click',()=>{state.kind=button.dataset.kind;render();}));
+document.querySelectorAll('.kind').forEach(button=>button.addEventListener('click',()=>{selectKind(button.dataset.kind);render();}));
 document.querySelectorAll('input[name="state"]').forEach(input=>input.addEventListener('change',()=>{state.taskState=input.value;if(input.value!=='all')state.kind='tasks';render();}));
-$('#file-types').addEventListener('change',event=>{if(event.target.name!=='file-type')return;if(event.target.checked)state.types.add(event.target.value);else state.types.delete(event.target.value);state.kind='files';render();});
-$('#folder').addEventListener('change',event=>{state.folder=event.target.value;if(state.folder!=='all')state.kind='files';render();});
+$('#file-types').addEventListener('change',event=>{if(event.target.name!=='file-type')return;if(event.target.checked)state.types.add(event.target.value);else state.types.delete(event.target.value);if(state.kind!=='portfolio')state.kind='files';render();});
+$('#folder').addEventListener('change',event=>{state.folder=event.target.value;if(state.folder!=='all'&&(state.kind!=='portfolio'||!isPortfolioFile(state.folder+'/')))state.kind='files';render();});
 $('#sort').addEventListener('change',event=>{state.sort=event.target.value;render();});
 $('#reset').addEventListener('click',reset);$('#empty-reset').addEventListener('click',reset);$('#refresh').addEventListener('click',refresh);
 $('#toggle-filters').addEventListener('click',()=>{const expanded=$('.filters').classList.toggle('filters-open');$('#toggle-filters').setAttribute('aria-expanded',expanded);$('#toggle-filters').textContent=expanded?'Hide filters':'Show filters';});
