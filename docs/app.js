@@ -129,7 +129,24 @@ async function refresh(){
  finally{refreshing=false;$('#refresh').disabled=false;}
 }
 function safeLink(href){try{const u=new URL(href,repoUrl+'/blob/main/');return /^https?:$/.test(u.protocol)?u.href:'#';}catch{return '#';}}
-function inlineMarkdown(text){return escapeHtml(text).replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label,url)=>`<a href="${escapeHtml(safeLink(url.replaceAll('&amp;','&')))}" target="_blank" rel="noopener noreferrer">${label}</a>`).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
+function inlineMarkdown(text,allowLinks=true){
+ const source=String(text??'');
+ const tokens=/`([^`]+)`|\[([^\]\n]+)\]\((?:<([^<>\n]+)>|((?:[^\s()<>]+|\([^()\s]*\))+))(?:[ \t]+(?:"([^"\n]*)"|'([^'\n]*)'|\(([^()\n]*)\)))?[ \t]*\)|\*\*([^*\n]+)\*\*/g;
+ let output='',cursor=0;
+ for(const match of source.matchAll(tokens)){
+  output+=escapeHtml(source.slice(cursor,match.index));
+  const [full,code,label,angleUrl,url,doubleTitle,singleTitle,parenTitle,bold]=match;
+  if(code!==undefined)output+=`<code>${escapeHtml(code)}</code>`;
+  else if(label!==undefined&&allowLinks){
+   const title=doubleTitle??singleTitle??parenTitle;
+   const titleAttr=title===undefined?'':` title="${escapeHtml(title)}"`;
+   output+=`<a href="${escapeHtml(safeLink((angleUrl??url).replaceAll('&amp;','&')))}"${titleAttr} target="_blank" rel="noopener noreferrer">${inlineMarkdown(label,false)}</a>`;
+  }else if(bold!==undefined)output+=`<strong>${inlineMarkdown(bold,allowLinks)}</strong>`;
+  else output+=escapeHtml(full);
+  cursor=match.index+full.length;
+ }
+ return output+escapeHtml(source.slice(cursor));
+}
 function markdown(text){
  const lines=String(text).split(/\r?\n/);let output='',paragraph=[],list=false,code=null,language='';
  const flush=()=>{if(paragraph.length){output+=`<p>${inlineMarkdown(paragraph.join(' '))}</p>`;paragraph=[];}if(list){output+='</ul>';list=false;}};
