@@ -11,7 +11,7 @@ const sizeLabel = n => n < 1000 ? `${n} B` : n < 1e6 ? `${(n/1000).toFixed(1)} K
 const dateLabel = v => v ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(new Date(v)) : '';
 const isTextFile = path => /\.(md|markdown|txt|csv|tsv|json|ya?ml|xml|html?|css|js|mjs|ts|py|svg|ini|toml|rst)$/i.test(path) || /(^|\/)(license|notice|makefile)$/i.test(path);
 const isPortfolioFile = path => path.startsWith('docs/Portfolio/');
-const isSiteFile = path => !isPortfolioFile(path) && /^(docs\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
+const isSiteFile = path => !isPortfolioFile(path) && /^(docs\/|portfolio-site\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
 const folderLabel = folder => folder==='docs/Portfolio'||folder.startsWith('docs/Portfolio/')?folder.slice('docs/'.length):folder;
 const fileType = path => ({md:'Markdown',markdown:'Markdown',csv:'CSV',tsv:'TSV',json:'JSON',pdf:'PDF',docx:'Word',doc:'Word',xlsx:'Excel',xls:'Excel',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Image',svg:'Image',txt:'Text'})[path.split('.').pop().toLowerCase()] || path.split('.').pop().toUpperCase();
 const fileSummary = file => {

@@ -1,0 +1,47 @@
+:root {
+  --ifm-color-primary: #244a73;
+  --ifm-color-primary-dark: #204367;
+  --ifm-color-primary-darker: #1f3f62;
+  --ifm-color-primary-darkest: #193451;
+  --ifm-color-primary-light: #28517f;
+  --ifm-color-primary-lighter: #2a5584;
+  --ifm-color-primary-lightest: #305f96;
+  --ifm-font-family-base: Calibri, 'Segoe UI', system-ui, sans-serif;
+  --ifm-heading-font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --ifm-global-radius: 0.45rem;
+  --ifm-heading-font-weight: 650;
+  --ifm-navbar-shadow: 0 1px 0 rgba(36, 74, 115, .15);
+  --portfolio-surface: #edf3f8;
+  --portfolio-border: #cedbe7;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #a8caed;
+  --ifm-color-primary-dark: #8fbbe8;
+  --ifm-color-primary-darker: #82b4e5;
+  --ifm-color-primary-darkest: #5aa0dd;
+  --ifm-color-primary-light: #c0d9f2;
+  --ifm-color-primary-lighter: #cde0f5;
+  --ifm-color-primary-lightest: #e6eefb;
+  --portfolio-surface: #202b38;
+  --portfolio-border: #45586c;
+}
+.portfolio-hero { padding: clamp(3rem, 8vw, 6.5rem) 0; background: var(--portfolio-surface); border-bottom: 1px solid var(--portfolio-border); }
+.portfolio-hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); letter-spacing: -.045em; line-height: 1.1; margin: .8rem 0 1.1rem; }
+.portfolio-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .11em; color: var(--ifm-color-primary); }
+.portfolio-lead { max-width: 720px; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.5; }
+.portfolio-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+.portfolio-section { padding-top: 3rem; padding-bottom: 4rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.portfolio-card { padding: 1.35rem; border: 1px solid var(--portfolio-border); border-radius: 8px; color: var(--ifm-font-color-base); display: flex; flex-direction: column; }
+.portfolio-card:hover { text-decoration: none; border-color: var(--ifm-color-primary); color: var(--ifm-font-color-base); }
+.portfolio-card h3 { color: var(--ifm-color-primary); }
+.portfolio-card p { flex: 1; }
+.portfolio-card-link { color: var(--ifm-color-primary); font-weight: 600; }
+.markdown { max-width: 850px; }
+.markdown h2 { border-bottom: 1px solid var(--portfolio-border); padding-bottom: .35rem; }
+@media print {
+  .navbar, .footer, .theme-doc-toc-desktop, .pagination-nav { display: none !important; }
+  .container { max-width: 100% !important; }
+  .markdown { max-width: none; font-size: 11pt; }
+  h2, h3 { break-after: avoid; }
+}

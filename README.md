@@ -10,7 +10,7 @@ Browse live project tasks and repository files, search issue descriptions and su
 
 The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Portfolio assets in docs/Portfolio are included; other website source files in docs are excluded from browsing.
 
-The website source is in [docs](docs/). GitHub Pages publishes that folder from the main branch when it changes.
+The Explorer source is in [docs](docs/). The separate [Docusaurus portfolio source](portfolio-site/) includes About, Resume, Portfolio, and Blog pages. See its README for setup and GitHub Pages deployment instructions. The custom publishing workflow preserves the Explorer at its existing URL and adds the portfolio under `/portfolio-site/`.
 
 ## Manage the work
 

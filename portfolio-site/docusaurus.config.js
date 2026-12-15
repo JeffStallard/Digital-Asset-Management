@@ -1,0 +1,58 @@
+// @ts-check
+const config = {
+  title: 'Jeffrey M Stallard',
+  tagline: 'Technical writing • Documentation strategy • Knowledge management',
+  favicon: 'img/favicon.svg',
+  url: 'https://jeffstallard.github.io',
+  baseUrl: '/Digital-Asset-Management/portfolio-site/',
+  organizationName: 'JeffStallard',
+  projectName: 'Digital-Asset-Management',
+  trailingSlash: true,
+  onBrokenLinks: 'throw',
+  i18n: {defaultLocale: 'en', locales: ['en']},
+  presets: [
+    ['classic', {
+      docs: false,
+      blog: {
+        path: 'blog',
+        routeBasePath: 'blog',
+        blogTitle: 'Blog',
+        blogDescription: 'Writing, information architecture, and documentation operations.',
+        blogSidebarTitle: 'Recent posts',
+        showReadingTime: true,
+        onInlineTags: 'ignore',
+        onInlineAuthors: 'ignore',
+        onUntruncatedBlogPosts: 'ignore',
+      },
+      theme: {customCss: './src/css/custom.css'},
+    }],
+  ],
+  themeConfig: {
+    navbar: {
+      title: 'Jeffrey M Stallard',
+      items: [
+        {to: '/about/', label: 'About', position: 'left'},
+        {to: '/resume/', label: 'Resume', position: 'left'},
+        {to: '/portfolio/', label: 'Portfolio', position: 'left'},
+        {to: '/blog/', label: 'Blog', position: 'left'},
+        {href: 'https://jeffstallard.github.io/Digital-Asset-Management/', label: 'Repository Explorer', position: 'right'},
+      ],
+    },
+    colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
+    footer: {
+      style: 'dark',
+      links: [
+        {title: 'Explore', items: [
+          {label: 'About', to: '/about/'}, {label: 'Resume', to: '/resume/'},
+          {label: 'Portfolio', to: '/portfolio/'}, {label: 'Blog', to: '/blog/'},
+        ]},
+        {title: 'Project', items: [
+          {label: 'Repository Explorer', href: 'https://jeffstallard.github.io/Digital-Asset-Management/'},
+          {label: 'GitHub', href: 'https://github.com/JeffStallard/Digital-Asset-Management'},
+        ]},
+      ],
+      copyright: 'Jeffrey M Stallard',
+    },
+  },
+};
+module.exports = config;

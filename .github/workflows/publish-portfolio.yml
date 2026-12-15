@@ -1,0 +1,53 @@
+name: Build and publish portfolio and explorer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: portfolio-site
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Build Docusaurus
+        working-directory: portfolio-site
+        run: npm run build
+      - name: Assemble both websites
+        run: |
+          mkdir -p _site/portfolio-site
+          cp -a docs/. _site/
+          cp -a portfolio-site/build/. _site/portfolio-site/
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/portfolio-site/index.html
+          for page in about resume portfolio blog; do
+            test -f "_site/portfolio-site/$page/index.html"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
