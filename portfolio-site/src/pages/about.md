@@ -5,7 +5,7 @@ description: Professional background and documentation experience of Jeffrey M S
 
 # About
 
-Jeffrey M Stallard is a senior technical writer based in central Ohio with approximately 30 years of experience in enterprise software documentation, technical content, and information management.
+Jeffrey M Stallard is a Senior Technical Writer and Information Manager based in central Ohio with approximately 30 years of experience in enterprise ERP software.
 
 ## Professional background
 
