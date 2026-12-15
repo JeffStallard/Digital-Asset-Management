@@ -16,6 +16,7 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 - [Doc-Trak 2026 online help](https://help.lakeco.com/doctrak/2026)
 - [Shop-Trak 2026 online help](https://help.lakeco.com/shoptrak/2026/)
 - [Fact-Trak 2024 online help](https://help.lakeco.com/facttrak/2024)
+- [Power-Flex 2.0](https://help.lakeco.com/powerflex/2.0/)
 
 ### Infor
 
