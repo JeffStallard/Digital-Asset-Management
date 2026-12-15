@@ -28,7 +28,7 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 
 ## Release notes
 
-- [Shop-Trak 2026 Release Notes (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf) — software release documentation.
+- [Shop-Trak 2026 Release Notes (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf) — software release documentation demonstrating the methodology developed over several decades managing release notes for multiple products.
 
 ## Information management project
 
