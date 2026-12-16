@@ -23,7 +23,7 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 - [SyteLine / CloudSuite Industrial 2026 online help](https://docs.infor.com/csi/2026.10/en-us/csbiolh/default.html) — enterprise documentation environment supported during a 25-year career at Infor. The linked current version may include changes made after that employment.
 
 ## Pain Points Marketing Research Project
-[Sample cards](docs/Portfolio/DT 1 to 3 Customer Value Briefings.docx)
+[Sample cards (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf)
 
 ## Installation Guide
 
