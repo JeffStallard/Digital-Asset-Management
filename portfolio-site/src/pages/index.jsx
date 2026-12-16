@@ -20,7 +20,7 @@ export default function Home() {
             <p className="portfolio-lead">Senior technical writer with approximately 30 years of experience creating, organizing, and maintaining enterprise software documentation.</p>
             <div className="portfolio-actions">
               <Link className="button button--primary button--lg" to="/portfolio/">View writing samples</Link>
-              <Link className="button button--secondary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
+              <Link className="button button--primary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
             </div>
           </div>
         </section>
