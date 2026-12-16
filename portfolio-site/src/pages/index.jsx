@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 
 const areas = [
   {title: 'About', detail: 'Career background and approach to technical communication.', to: '/about/'},
-  {title: 'Resume', detail: 'Experience, skills, education, and professional credentials.', to: '/resume/'},
+  {title: 'Resume', detail: 'Experience, skills, education, and professional credentials.', href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf'},
   {title: 'Portfolio', detail: 'Online help, installation documentation, release notes, and a live repository project.', to: '/portfolio/'},
   {title: 'Blog', detail: 'Notes on writing, information architecture, and documentation practices.', to: '/blog/'},
 ];
@@ -20,15 +20,15 @@ export default function Home() {
             <p className="portfolio-lead">Senior technical writer with approximately 30 years of experience creating, organizing, and maintaining enterprise software documentation.</p>
             <div className="portfolio-actions">
               <Link className="button button--primary button--lg" to="/portfolio/">View writing samples</Link>
-              <Link className="button button--secondary button--lg" to="/resume/">View resume</Link>
+              <Link className="button button--secondary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
             </div>
           </div>
         </section>
         <section className="container portfolio-section" aria-labelledby="explore-heading">
           <h2 id="explore-heading">Explore the site</h2>
           <div className="portfolio-grid">
-            {areas.map(({title, detail, to}) => (
-              <Link className="portfolio-card" to={to} key={title}>
+            {areas.map(({title, detail, to, href}) => (
+              <Link className="portfolio-card" {...(href ? {href} : {to})} key={title}>
                 <h3>{title}</h3>
                 <p>{detail}</p>
                 <span className="portfolio-card-link">Explore →</span>

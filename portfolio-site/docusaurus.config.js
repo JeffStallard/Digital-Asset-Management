@@ -32,7 +32,7 @@ const config = {
       title: 'Jeffrey M Stallard',
       items: [
         {to: '/about/', label: 'About', position: 'left'},
-        {to: '/resume/', label: 'Resume', position: 'left'},
+        {href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf', label: 'Resume', position: 'left'},
         {to: '/portfolio/', label: 'Portfolio', position: 'left'},
         {to: '/blog/', label: 'Blog', position: 'left'},
         {href: 'https://jeffstallard.github.io/Digital-Asset-Management/', label: 'Repository Explorer', position: 'right'},
@@ -43,7 +43,7 @@ const config = {
       style: 'dark',
       links: [
         {title: 'Explore', items: [
-          {label: 'About', to: '/about/'}, {label: 'Resume', to: '/resume/'},
+          {label: 'About', to: '/about/'}, {label: 'Resume', href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf'},
           {label: 'Portfolio', to: '/portfolio/'}, {label: 'Blog', to: '/blog/'},
         ]},
         {title: 'Project', items: [
