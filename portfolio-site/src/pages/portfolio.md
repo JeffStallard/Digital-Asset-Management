@@ -13,25 +13,25 @@ Selected examples of customer-facing software documentation and documentation op
 
 Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecosystem. Work included procedural content, content organization, and ongoing maintenance.
 
-- [Doc-Trak 2026 online help](https://help.lakeco.com/doctrak/2026)
-- [Shop-Trak 2026 online help](https://help.lakeco.com/shoptrak/2026/)
-- [Fact-Trak 2024 online help](https://help.lakeco.com/facttrak/2024)
-- [Power-Flex 2.0](https://help.lakeco.com/powerflex/2.0/)
+[Doc-Trak 2026 online help](https://help.lakeco.com/doctrak/2026)
+[Shop-Trak 2026 online help](https://help.lakeco.com/shoptrak/2026/)
+[Fact-Trak 2024 online help](https://help.lakeco.com/facttrak/2024)
+[Power-Flex 2.0](https://help.lakeco.com/powerflex/2.0/)
 
 ### Infor
 
-- [SyteLine / CloudSuite Industrial 2026 online help](https://docs.infor.com/csi/2026.10/en-us/csbiolh/default.html) — enterprise documentation environment supported during a 25-year career at Infor. The linked current version may include changes made after that employment.
+[SyteLine / CloudSuite Industrial 2026 online help](https://docs.infor.com/csi/2026.10/en-us/csbiolh/default.html) — enterprise documentation environment supported during a 25-year career at Infor. The linked current version may include changes made after that employment.
 
 ## Pain Points Marketing Research Project
 [Sample cards (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf)
 
 ## Installation Guide
 
-- [Doc-Trak 2026 Installation Manual (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf) — software installation documentation.
+[Doc-Trak 2026 Installation Manual (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf) — software installation documentation.
 
 ## Release Notes
 
-- [Shop-Trak 2026 Release Notes (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf) — software release documentation demonstrating the methodology developed over several decades managing release notes for multiple products.
+[Shop-Trak 2026 Release Notes (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf) — software release documentation demonstrating the methodology developed over several decades managing release notes for multiple products.
 
 ## Information Management Project
 
