@@ -7,7 +7,7 @@ description: Selected examples of enterprise software documentation and informat
 
 Selected examples of customer-facing software documentation and documentation operations. The online help systems are team or company publications where applicable; the links identify documentation environments supported during the relevant employment, rather than claiming individual authorship of every page.
 
-## Online help
+## Online Help
 
 ### The Lake Companies
 
@@ -22,15 +22,18 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 
 - [SyteLine / CloudSuite Industrial 2026 online help](https://docs.infor.com/csi/2026.10/en-us/csbiolh/default.html) — enterprise documentation environment supported during a 25-year career at Infor. The linked current version may include changes made after that employment.
 
-## Installation guides
+## Pain Points Marketing Research Project
+[Sample cards](docs/Portfolio/DT 1 to 3 Customer Value Briefings.docx)
+
+## Installation Guide
 
 - [Doc-Trak 2026 Installation Manual (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf) — software installation documentation.
 
-## Release notes
+## Release Notes
 
 - [Shop-Trak 2026 Release Notes (PDF)](https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf) — software release documentation demonstrating the methodology developed over several decades managing release notes for multiple products.
 
-## Information management project
+## Information Management Project
 
 [Digital Asset Management Repository Explorer](https://jeffstallard.github.io/Digital-Asset-Management/?kind=portfolio) — a live repository browser that demonstrates content organization, searchable metadata and supported text content, filtering, document previews, and GitHub-based publishing.
 
