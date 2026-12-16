@@ -13,9 +13,9 @@ Selected examples of customer-facing software documentation and documentation op
 
 Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecosystem. Work included procedural content, content organization, and ongoing maintenance.
 
-[Doc-Trak 2026 online help](https://help.lakeco.com/doctrak/2026)<br>
-[Shop-Trak 2026 online help](https://help.lakeco.com/shoptrak/2026/)<br>
-[Fact-Trak 2024 online help](https://help.lakeco.com/facttrak/2024)<br>
+[Doc-Trak 2026 online help](https://help.lakeco.com/doctrak/2026)<br />
+[Shop-Trak 2026 online help](https://help.lakeco.com/shoptrak/2026/)<br />
+[Fact-Trak 2024 online help](https://help.lakeco.com/facttrak/2024)<br />
 [Power-Flex 2.0](https://help.lakeco.com/powerflex/2.0/)
 
 ### Infor
