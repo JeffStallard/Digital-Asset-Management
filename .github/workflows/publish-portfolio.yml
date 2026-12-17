@@ -2,11 +2,13 @@ name: Build and publish portfolio and explorer
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -35,9 +37,11 @@ jobs:
             test -f "_site/portfolio-site/$page/index.html"
           done
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
