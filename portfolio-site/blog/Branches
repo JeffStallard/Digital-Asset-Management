@@ -1,0 +1,1 @@
+You really have to be on top of which branch you're working with. I was creating a blog post with text and an image. I uploade the image, then created the blog post and linked to the image, but the merge was failing because I inadvertantly uploaded the image to Main, not Content. Ugg...looks like it's time to learn about branch synchronization.
