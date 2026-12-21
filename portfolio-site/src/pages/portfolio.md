@@ -97,6 +97,7 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
   <a href="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf" className="sample-preview"><img src="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.png" alt="Sample cards (PDF) document preview" loading="lazy" /></a>
   <div className="sample-body">
     <h3>Sample cards (PDF)</h3>
+    <p>I was tasked by the CEO with leading a project, with stakeholders from Marketing, Sales, and Product Ownership, whose objective was to capture information about general business pain points and then analyze how our products could help solve them. We then packaged the findings by product and made them available for customer-facing roles to use in the creation of sales presentations, demos, marketing collateral, etc.</p>
     <div className="sample-tags"><span>Cross-functional Leadership</span><span>Marketing Research</span></div>
     <a className="button button--outline button--primary" href="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf">View PDF →</a>
   </div>
