@@ -73,21 +73,21 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 
 <div className="sample-grid">
 <article className="sample-card">
-  <a href="/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf" className="sample-preview"><img src="/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.png" alt="Doc-Trak 2026 Installation Manual (PDF) document preview" loading="lazy" /></a>
+  <a href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf" className="sample-preview"><img src="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.png" alt="Doc-Trak 2026 Installation Manual (PDF) document preview" loading="lazy" /></a>
   <div className="sample-body">
     <h3>Doc-Trak 2026 Installation Manual (PDF)</h3>
     <p>software installation documentation.</p>
     <div className="sample-tags"><span>Technical Writing</span><span>Installation Procedures</span></div>
-    <a className="button button--outline button--primary" href="/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf">View PDF →</a>
+    <a className="button button--outline button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT2026%20Installation%20Manual.pdf">View PDF →</a>
   </div>
 </article>
 <article className="sample-card">
-  <a href="/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf" className="sample-preview"><img src="/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.png" alt="Shop-Trak 2026 Release Notes (PDF) document preview" loading="lazy" /></a>
+  <a href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf" className="sample-preview"><img src="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.png" alt="Shop-Trak 2026 Release Notes (PDF) document preview" loading="lazy" /></a>
   <div className="sample-body">
     <h3>Shop-Trak 2026 Release Notes (PDF)</h3>
     <p>software release documentation demonstrating the methodology developed over several decades managing release notes for multiple products.</p>
     <div className="sample-tags"><span>Release Notes</span><span>Technical Editing</span></div>
-    <a className="button button--outline button--primary" href="/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf">View PDF →</a>
+    <a className="button button--outline button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/ST2026-ReleaseNotes-LA%20SP01.pdf">View PDF →</a>
   </div>
 </article>
 </div>
@@ -95,12 +95,12 @@ Documentation for add-on products in the SyteLine/CloudSuite Industrial ERP ecos
 ## Pain Points Marketing Research Project
 
 <article className="sample-card">
-  <a href="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf" className="sample-preview"><img src="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.png" alt="Sample cards (PDF) document preview" loading="lazy" /></a>
+  <a href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf" className="sample-preview"><img src="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.png" alt="Sample cards (PDF) document preview" loading="lazy" /></a>
   <div className="sample-body">
     <h3>Sample cards (PDF)</h3>
     <p>I was tasked by the CEO with leading a project, with stakeholders from Marketing, Sales, and Product Ownership, whose objective was to capture information about general business pain points and then analyze how our products could help solve them. We then packaged the findings by product and made them available for customer-facing roles to use in the creation of sales presentations, demos, marketing collateral, etc.</p>
     <div className="sample-tags"><span>Cross-functional Leadership</span><span>Marketing Research</span></div>
-    <a className="button button--outline button--primary" href="/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf">View PDF →</a>
+    <a className="button button--outline button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/Portfolio/DT%201%20to%203%20Customer%20Value%20Briefings.pdf">View PDF →</a>
   </div>
 </article>
 
