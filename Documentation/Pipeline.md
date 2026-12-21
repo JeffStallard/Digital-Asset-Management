@@ -53,6 +53,8 @@ The Documentation Quality Assurance workflow runs automatically when you commit 
 6. To download the report, scroll to **Artifacts** on the same Summary page and select **documentation-qa-report**. Extract `documentation-qa.md` from the downloaded ZIP file. Individual reports are also available. Artifacts are retained for 30 days.
 7. Correct relevant findings on `content`, commit the changes, and review the new workflow run before proceeding.
 
+The [Documentation QA - Review Log (issue #97)](https://github.com/JeffStallard/Digital-Asset-Management/issues/97) is the permanent record of consolidated reports. After each eligible QA run, automation appends the report as a comment and reopens the issue if closed. Review outstanding reports, optionally record editorial decisions in a comment, and manually close the issue to acknowledge them. Subscribe to the issue to receive GitHub notifications. Historical comments remain available after downloadable artifacts expire. Closure acknowledges review; it is not an automated merge requirement. Reports from external fork pull requests are not posted to the issue.
+
 ### Stage 4 - Create a pull request
 
 1. Select **Pull requests**.
