@@ -35,7 +35,7 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y poppler-utils
           fi
-          for pdf in _site/Portfolio/certs/*.pdf; do
+          for pdf in _site/Portfolio/*.pdf _site/Portfolio/certs/*.pdf; do
             pdftoppm -f 1 -l 1 -singlefile -scale-to 640 -png "$pdf" "${pdf%.pdf}"
             test -s "${pdf%.pdf}.png"
           done
