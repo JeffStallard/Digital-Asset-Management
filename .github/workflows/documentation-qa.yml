@@ -1,0 +1,50 @@
+name: Documentation Quality Assurance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [content]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vale:
+    name: Vale - editorial quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check prose
+        continue-on-error: true
+        uses: errata-ai/vale-action@v2
+        with:
+          files: '["portfolio-site/src/pages", "portfolio-site/blog"]'
+          reporter: github-annotations
+          fail_on_error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  links:
+    name: Lychee - external links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check external URLs
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md"'
+          fail: true
+      - name: Publish link report
+        if: always()
+        run: |
+          if [ -f lychee/out.md ]; then cat lychee/out.md >> "$GITHUB_STEP_SUMMARY"; fi
+  markdown:
+    name: Markdownlint - source conventions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Check Markdown
+        continue-on-error: true
+        run: npx --yes markdownlint-cli@0.45.0 --config .markdownlint.json "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md"
