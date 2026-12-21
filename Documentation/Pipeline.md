@@ -1,50 +1,39 @@
 # Pipeline
 
+## Table of Contents
+
+- [Branches](#branches)
+- [Publishing Lifecycle](#publishing-lifecycle)
+  - [Stage 1 - Planning](#stage-1---planning)
+  - [Stage 2 - Authoring](#stage-2---authoring)
+  - [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings)
+  - [Stage 4 - Create a pull request](#stage-4---create-a-pull-request)
+  - [Stage 5 - Review and validate](#stage-5---review-and-validate)
+    - [Troubleshooting failed builds and reviewing QA reports](#troubleshooting-failed-builds-and-reviewing-qa-reports)
+  - [Stage 6 - Merge and publish](#stage-6---merge-and-publish)
+    - [Automated publication](#automated-publication)
+  - [Stage 7 - Verify production](#stage-7---verify-production)
+  - [Stage 8 - Maintain the content branch](#stage-8---maintain-the-content-branch)
+- [Administration and Governance](#administration-and-governance)
+  - [Protect the production branch](#protect-the-production-branch)
+  - [Maintain pipeline documentation](#maintain-pipeline-documentation)
+  - [Content governance](#content-governance)
+- [Terminology](#terminology)
+
 ## Branches
 
 - **`main` - Production.** Contains approved content and the source for your published website.
 - **`content` - Development and staging.** Contains new articles, revised documentation, portfolio additions, and other changes being prepared for publication.
 
-The publishing lifecycle should look similar to this:
-
-1. Create GitHub Issue
-2. Authoring
-3. Review automated QA findings on `content`
-4. Create a pull request
-5. Review QA and build results
-6. Merge, publish both websites, and inspect the live results
-7. Maintain the content branch
-8. Document the process 
-
 The important distinction is that committing content and publishing content become two separate activities. I can commit changes to the `content` branch as often as I want without affecting my production website.
 
-## Automated publication
-
-After a merge to `main`, the publishing workflow builds Docusaurus, assembles the Repository Explorer, generates PDF thumbnails, and generates both a human-readable site map (`site-map.html`) and an XML sitemap (`sitemap.xml`) from the assembled production files. Both websites are deployed together to GitHub Pages. The human-readable map is linked from the portfolio footer and Explorer navigation. The XML map contains public site URLs, not external GitHub resources.
-
-## Terminology
-
-To keep myself straight, these are the concepts I'll be working with:
-
-- **Repository** - The collection of files and their version history.
-- **Branch** - An independent line of development within a repository.
-- **Commit** - A recorded set of changes to one or more files.
-- **Push** - Transfer local commits to GitHub.
-- **Pull** - Retrieve and integrate changes from GitHub into your local repository.
-- **Pull Request (PR)** - A formal proposal to incorporate changes from one branch into another.
-- **Merge** - Incorporate changes from one branch into another.
-- **Build** - Convert Docusaurus source files into a functional website.
-- **Deployment** - Publish the generated website.
-- **CI** - Continuous Integration: automatically validating changes.
-- **CD** - Continuous Delivery or Deployment: preparing or publishing validated changes.
-
-## Content Creation Process
+## Publishing Lifecycle
 
 ### Stage 1 - Planning
 
 Create a GitHub Issue to track the article, and manage it through your existing project board.
 
-**Question:** What if I have no project board?
+If no project board is available, track the work using GitHub Issues.
 
 ### Stage 2 - Authoring
 
@@ -52,7 +41,11 @@ Switch to the `content` branch before editing or uploading any files.
 
 Create your article and commit it to `content`. Refine and recommit as necessary.
 
-### Stage 3 - Create a pull request
+### Stage 3 - Review automated QA findings
+
+After committing to `content`, open the Documentation Quality Assurance workflow for that revision. Review the consolidated report on the Summary page or download `documentation-qa-report.zip` from Artifacts. Correct relevant findings and recommit as needed. The checks are advisory; review the reports even if the workflow succeeds.
+
+### Stage 4 - Create a pull request
 
 1. Select **Pull requests**.
 2. Click **New pull request**.
@@ -66,7 +59,7 @@ If the content isn't ready for final review, you can create a draft pull request
 
 [GitHub Docs - Pull Request Quickstart](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart)
 
-### Stage 4 - Review and quality assurance
+### Stage 5 - Review and validate
 
 The Documentation Quality Assurance workflow runs on commits to `content` and pull requests targeting `main`. Vale checks editorial style using Microsoft rules; Lychee checks external HTTP/HTTPS links; Markdownlint checks Markdown conventions. These checks are advisory. Review their logs and correct findings as appropriate. Docusaurus build validation runs on pull requests and must succeed for deployment. Review the following before publishing:
 
@@ -82,7 +75,7 @@ The Documentation Quality Assurance workflow runs on commits to `content` and pu
 > [!NOTE]
 > A successful build establishes that the website can be generated. It does not guarantee that the content is accurate or that every external link works.
 
-### Troubleshooting failed builds and reviewing QA reports
+#### Troubleshooting failed builds and reviewing QA reports
 
 If a pull request build fails, do not merge until the cause has been corrected and a new build passes.
 
@@ -95,7 +88,7 @@ If a pull request build fails, do not merge until the cause has been corrected a
 
 Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication.
 
-### Stage 5 - Merge and publish
+### Stage 6 - Merge and publish
 
 Once you're satisfied:
 
@@ -104,14 +97,36 @@ Once you're satisfied:
 3. Click **Merge pull request**.
 4. Confirm the merge.
 5. Monitor GitHub Actions.
-6. Verify both published websites, including navigation, PDF thumbnails, and the site maps. There is no hosted staging preview.
-7. Close the associated issue.
+6. Proceed to Stage 7 after successful deployment.
 
 > [!IMPORTANT]
 > Use the standard **Create a merge commit** option.
 > **DO NOT** delete your `content` branch after merging.
 
-### Stage 6 - Protect your production branch
+#### Automated publication
+
+After a merge to `main`, the publishing workflow builds Docusaurus, assembles the Repository Explorer, generates PDF thumbnails, and generates both a human-readable site map (`site-map.html`) and an XML sitemap (`sitemap.xml`) from the assembled production files. Both websites are deployed together to GitHub Pages. The human-readable map is linked from the portfolio footer and Explorer navigation. The XML map contains public site URLs, not external GitHub resources.
+
+### Stage 7 - Verify production
+
+After successful deployment, visually inspect both published websites, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
+
+### Stage 8 - Maintain the content branch
+
+The `content` branch is intended to be permanent.
+
+Before starting a new publishing cycle, ensure that it includes any changes made to `main` since your last merge.
+
+If it falls behind, merge `main` back into `content`. You can do this using GitHub Desktop or a reverse pull request with `content` as the base and `main` as the compare branch.
+
+Also, disable automatic deletion of head branches under your repository's pull request settings if that option is enabled.
+
+> [!WARNING]
+> Your repository is public, so unpublished content committed to `content` is still publicly accessible through GitHub. It simply won't appear on the published Docusaurus website. Never use the branch to store confidential material.
+
+## Administration and Governance
+
+### Protect the production branch
 
 Once you've successfully tested the workflow, configure branch protection so you don't accidentally bypass your publishing process.
 
@@ -132,26 +147,11 @@ Once you've successfully tested the workflow, configure branch protection so you
 
 3. Configure these rules after your first successful test pull request so that the required build check is available for selection.
 
-### Stage 7 - Maintain the content branch
+### Maintain pipeline documentation
 
-The `content` branch is intended to be permanent.
+Maintain this document (`Documentation/Pipeline.md`) as the publishing process evolves. Make revisions on `content` and publish them through the same pull request process.
 
-Before starting a new publishing cycle, ensure that it includes any changes made to `main` since your last merge.
-
-If it falls behind, merge `main` back into `content`. You can do this using GitHub Desktop or a reverse pull request with `content` as the base and `main` as the compare branch.
-
-Also, disable automatic deletion of head branches under your repository's pull request settings if that option is enabled.
-
-> [!WARNING]
-> Your repository is public, so unpublished content committed to `content` is still publicly accessible through GitHub. It simply won't appear on the published Docusaurus website. Never use the branch to store confidential material.
-
-### Stage 8 - Document the process
-
-Create a new document in your existing repository:
-
-`Documentation/Content Publishing Workflow.md`
-
-Describe the following:
+### Content governance
 
 | Governance area | Documented process |
 | --- | --- |
@@ -165,3 +165,19 @@ Describe the following:
 | Traceability | Issues, commits, and pull request history |
 
 This is particularly relevant to your job search because it gives you a working demonstration of **end-to-end content lifecycle management, documentation governance, docs-as-code, and automated publishing** rather than simply listing those skills on your resume.
+
+## Terminology
+
+To keep myself straight, these are the concepts I'll be working with:
+
+- **Repository** - The collection of files and their version history.
+- **Branch** - An independent line of development within a repository.
+- **Commit** - A recorded set of changes to one or more files.
+- **Push** - Transfer local commits to GitHub.
+- **Pull** - Retrieve and integrate changes from GitHub into your local repository.
+- **Pull Request (PR)** - A formal proposal to incorporate changes from one branch into another.
+- **Merge** - Incorporate changes from one branch into another.
+- **Build** - Convert Docusaurus source files into a functional website.
+- **Deployment** - Publish the generated website.
+- **CI** - Continuous Integration: automatically validating changes.
+- **CD** - Continuous Delivery or Deployment: preparing or publishing validated changes.
