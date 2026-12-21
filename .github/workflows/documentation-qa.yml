@@ -99,3 +99,50 @@ jobs:
           path: qa-reports/markdownlint.txt
           if-no-files-found: error
           retention-days: 30
+  report:
+    name: Consolidate QA reports
+    needs: [vale, links, markdown]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: '*-report'
+          path: qa-input
+          merge-multiple: true
+      - name: Assemble consolidated report
+        run: |
+          mkdir -p qa-output
+          {
+            echo '# Documentation Quality Assurance'
+            echo
+            echo "Workflow run: $GITHUB_RUN_ID"
+            echo "Commit: $GITHUB_SHA"
+            for entry in 'Vale:vale.txt' 'Lychee:lychee.md' 'Markdownlint:markdownlint.txt'; do
+              title="${entry%%:*}"
+              file="${entry#*:}"
+              echo
+              echo "## $title"
+              echo
+              if [ -f "qa-input/$file" ]; then
+                if [ "$file" = lychee.md ]; then
+                  cat "qa-input/$file"
+                else
+                  printf '~~~text\n'
+                  cat "qa-input/$file"
+                  printf '\n~~~\n'
+                fi
+              else
+                echo 'Report unavailable. Review the corresponding job logs.'
+              fi
+            done
+          } > qa-output/documentation-qa.md
+          cat qa-output/documentation-qa.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload consolidated report
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-qa-report
+          path: qa-output/documentation-qa.md
+          retention-days: 30
+          if-no-files-found: error
