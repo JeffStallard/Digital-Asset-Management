@@ -17,7 +17,7 @@ Selected examples of customer-facing software documentation and documentation op
   <div className="portfolio-actions">
     <a className="button button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/?kind=portfolio" target="_blank" rel="noopener noreferrer">Launch application →</a>
     <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management" target="_blank" rel="noopener noreferrer">View the source repository</a>
-    <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management/issues/68" target="_blank" rel="noopener noreferrer">View Publishing Pipeline</a>
+    <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management/blob/main/Documentation/Pipeline.md" target="_blank" rel="noopener noreferrer">View Publishing Pipeline</a>
   </div>
 </div>
 

@@ -25,7 +25,7 @@ for file in sorted((site / "blog").rglob("index.html")):
 pdfs = [(p.stem, p.relative_to(root).as_posix()) for p in sorted((root / "Portfolio").rglob("*.pdf"))]
 resumes = [(p.stem, p.relative_to(root).as_posix()) for p in sorted((root / "resume").glob("*.pdf"))]
 external = [("Source repository", "https://github.com/JeffStallard/Digital-Asset-Management"),
-            ("Publishing pipeline", "https://github.com/JeffStallard/Digital-Asset-Management/issues/68")]
+            ("Publishing pipeline", "https://github.com/JeffStallard/Digital-Asset-Management/blob/main/Documentation/Pipeline.md")]
 def url(path):
     return path if path.startswith("https://") else base + quote(path, safe="/")
 def section(title, entries):
