@@ -30,8 +30,7 @@ export default function Home() {
               <Link className="button button--primary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
             </div>
             </div>
-            <aside className="portfolio-certifications" aria-labelledby="cert-heading">
-              <h2 id="cert-heading">Professional credentials</h2>
+            <aside className="portfolio-certifications" aria-label="Certificates">
               {certifications.map(({title, file}) => (
                 <a className="portfolio-cert" key={file} href={`${certRoot}${file}.pdf`} target="_blank" rel="noopener noreferrer">
                   <img src={`${certRoot}${file}.png`} alt={`${title} certificate`} />
