@@ -2,6 +2,12 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
+const certRoot = '/Digital-Asset-Management/Portfolio/certs/';
+const certifications = [
+  {title: 'Generative AI Leader', file: 'GenerativeAILeader20261221-20-2y80c5'},
+  {title: 'Adobe Experience Manager Foundations', file: 'adobeexperiencemanagerfoundations-20261022'},
+];
+
 const areas = [
   {title: 'About', detail: 'Career background and approach to technical communication.', to: '/about/'},
   {title: 'Resume', detail: 'Experience, skills, education, and professional credentials.', href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf'},
@@ -14,7 +20,8 @@ export default function Home() {
     <Layout title="Technical writing and documentation" description="Professional portfolio of Jeffrey M Stallard">
       <main>
         <section className="portfolio-hero">
-          <div className="container">
+          <div className="container portfolio-hero-layout">
+            <div>
             <p className="portfolio-kicker">TECHNICAL COMMUNICATION • INFORMATION MANAGEMENT</p>
             <h1>Jeffrey M Stallard</h1>
             <p className="portfolio-lead">Senior technical writer with approximately 30 years of experience creating, organizing, and maintaining enterprise software documentation.</p>
@@ -22,6 +29,16 @@ export default function Home() {
               <Link className="button button--primary button--lg" to="/portfolio/">View writing samples</Link>
               <Link className="button button--primary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
             </div>
+            </div>
+            <aside className="portfolio-certifications" aria-labelledby="cert-heading">
+              <h2 id="cert-heading">Professional credentials</h2>
+              {certifications.map(({title, file}) => (
+                <a className="portfolio-cert" key={file} href={`${certRoot}${file}.pdf`} target="_blank" rel="noopener noreferrer">
+                  <img src={`${certRoot}${file}.png`} alt={`${title} certificate`} />
+                  <span>{title} ↗</span>
+                </a>
+              ))}
+            </aside>
           </div>
         </section>
         <section className="container portfolio-section" aria-labelledby="explore-heading">

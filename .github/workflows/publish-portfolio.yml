@@ -31,6 +31,14 @@ jobs:
           cp -a docs/. _site/
           cp -a portfolio-site/build/. _site/portfolio-site/
           touch _site/.nojekyll
+          if ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          for pdf in _site/Portfolio/certs/*.pdf; do
+            pdftoppm -f 1 -l 1 -singlefile -scale-to 640 -png "$pdf" "${pdf%.pdf}"
+            test -s "${pdf%.pdf}.png"
+          done
           test -f _site/index.html
           test -f _site/portfolio-site/index.html
           for page in about resume portfolio blog; do
