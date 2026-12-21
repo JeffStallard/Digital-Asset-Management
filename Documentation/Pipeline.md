@@ -7,6 +7,8 @@
   - [Stage 1 - Planning](#stage-1---planning)
   - [Stage 2 - Authoring](#stage-2---authoring)
   - [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings)
+    - [Review and acknowledge the permanent QA log](#review-and-acknowledge-the-permanent-qa-log)
+    - [Locate workflow summaries and downloadable reports](#locate-workflow-summaries-and-downloadable-reports)
   - [Stage 4 - Create a pull request](#stage-4---create-a-pull-request)
   - [Stage 5 - Review and validate](#stage-5---review-and-validate)
     - [Troubleshooting failed builds and reviewing QA reports](#troubleshooting-failed-builds-and-reviewing-qa-reports)
@@ -45,15 +47,24 @@ Create your article and commit it to `content`. Refine and recommit as necessary
 
 The Documentation Quality Assurance workflow runs automatically when you commit to `content` and when you create or update a pull request targeting `main`. Review the results before merging, even if the workflow succeeds. QA findings are advisory.
 
+#### Review and acknowledge the permanent QA log
+
+1. Open [Documentation QA - Review Log (issue #97)](https://github.com/JeffStallard/Digital-Asset-Management/issues/97). Subscribe to the issue to receive GitHub notifications.
+2. After committing to `content`, wait for the QA workflow to consolidate the reports and complete the **Append report to permanent QA review issue** job.
+3. Automation appends the full consolidated report as a new comment (or multiple comments for a large report), identifies the revision and workflow run, and reopens the issue if closed.
+4. Review all outstanding reports, correct relevant findings on `content`, and review subsequent reports. Optionally record editorial decisions in an issue comment.
+5. Manually close issue #97 to acknowledge the outstanding reports. The next eligible QA run reopens it. Closure is a manual review checkpoint, not an enforced merge requirement.
+
+Previous reports remain in the issue after downloadable artifacts expire. Same-repository pull requests targeting `main` also generate review-log entries; external fork pull requests do not. Reports are public.
+
+#### Locate workflow summaries and downloadable reports
+
 1. Open the repository's [Actions tab](https://github.com/JeffStallard/Digital-Asset-Management/actions).
 2. In the left sidebar under **All workflows**, select [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml).
-3. Select the run corresponding to your `content` commit or pull request revision. Check the branch, commit identifier, and run date to identify the correct run.
-4. Wait for the **Consolidate QA reports** job to complete.
-5. Within that individual workflow run, select **Summary** in the left sidebar, above the list of jobs. Scroll down to review the consolidated Vale, Lychee, and Markdownlint findings.
-6. To download the report, scroll to **Artifacts** on the same Summary page and select **documentation-qa-report**. Extract `documentation-qa.md` from the downloaded ZIP file. Individual reports are also available. Artifacts are retained for 30 days.
-7. Correct relevant findings on `content`, commit the changes, and review the new workflow run before proceeding.
-
-The [Documentation QA - Review Log (issue #97)](https://github.com/JeffStallard/Digital-Asset-Management/issues/97) is the permanent record of consolidated reports. After each eligible QA run, automation appends the report as a comment and reopens the issue if closed. Review outstanding reports, optionally record editorial decisions in a comment, and manually close the issue to acknowledge them. Subscribe to the issue to receive GitHub notifications. Historical comments remain available after downloadable artifacts expire. Closure acknowledges review; it is not an automated merge requirement. Reports from external fork pull requests are not posted to the issue.
+3. Select the run corresponding to your commit or pull request revision. Check the branch, commit identifier, and run date.
+4. Wait for **Consolidate QA reports** and **Append report to permanent QA review issue** to complete (the latter is skipped for external fork pull requests). If posting fails, inspect that job's logs.
+5. Select **Summary** in the individual run's left sidebar, above the jobs list, and scroll down to review the consolidated findings.
+6. Under **Artifacts**, select **documentation-qa-report** and extract `documentation-qa.md` from the downloaded ZIP file. Individual reports are also available. Artifacts are retained for 30 days.
 
 ### Stage 4 - Create a pull request
 
@@ -96,7 +107,7 @@ If a pull request build fails, do not merge until the cause has been corrected a
 5. Correlate relevant findings with the build error. QA reports are advisory and do not replace the Docusaurus build logs; a successful QA workflow does not establish that the website builds successfully. If a report is unavailable, inspect the corresponding QA job logs.
 6. Correct the source on `content`, commit the changes, and review the new QA reports and build results before merging.
 
-Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication.
+Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication. Review the latest pull request report in [issue #97](https://github.com/JeffStallard/Digital-Asset-Management/issues/97) and close the issue to acknowledge outstanding reports before merging.
 
 ### Stage 6 - Merge and publish
 
@@ -168,11 +179,11 @@ Maintain this document (`Documentation/Pipeline.md`) as the publishing process e
 | Content planning | Issues and project board |
 | Authoring | Markdown and MDX |
 | Version control | Git branch and commit strategy |
-| Quality assurance | Manual review, Vale, Lychee, Markdownlint, and Docusaurus build validation |
+| Quality assurance | Manual review, Vale, Lychee, Markdownlint, Docusaurus build validation, and permanent QA review log (issue #97) |
 | Change approval | Pull requests |
 | Publication | GitHub Actions and GitHub Pages; both websites, PDF thumbnails, and generated site maps |
 | Maintenance | Revisions, corrections, and retirement |
-| Traceability | Issues, commits, and pull request history |
+| Traceability | Issues, commits, pull request history, and persistent QA reports and acknowledgment history |
 
 This is particularly relevant to your job search because it gives you a working demonstration of **end-to-end content lifecycle management, documentation governance, docs-as-code, and automated publishing** rather than simply listing those skills on your resume.
 
