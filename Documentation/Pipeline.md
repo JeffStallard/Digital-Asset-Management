@@ -43,7 +43,15 @@ Create your article and commit it to `content`. Refine and recommit as necessary
 
 ### Stage 3 - Review automated QA findings
 
-After committing to `content`, open the Documentation Quality Assurance workflow for that revision. Review the consolidated report on the Summary page or download `documentation-qa-report.zip` from Artifacts. Correct relevant findings and recommit as needed. The checks are advisory; review the reports even if the workflow succeeds.
+The Documentation Quality Assurance workflow runs automatically when you commit to `content` and when you create or update a pull request targeting `main`. Review the results before merging, even if the workflow succeeds. QA findings are advisory.
+
+1. Open the repository's [Actions tab](https://github.com/JeffStallard/Digital-Asset-Management/actions).
+2. In the left sidebar under **All workflows**, select [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml).
+3. Select the run corresponding to your `content` commit or pull request revision. Check the branch, commit identifier, and run date to identify the correct run.
+4. Wait for the **Consolidate QA reports** job to complete.
+5. Within that individual workflow run, select **Summary** in the left sidebar, above the list of jobs. Scroll down to review the consolidated Vale, Lychee, and Markdownlint findings.
+6. To download the report, scroll to **Artifacts** on the same Summary page and select **documentation-qa-report**. Extract `documentation-qa.md` from the downloaded ZIP file. Individual reports are also available. Artifacts are retained for 30 days.
+7. Correct relevant findings on `content`, commit the changes, and review the new workflow run before proceeding.
 
 ### Stage 4 - Create a pull request
 
@@ -81,8 +89,8 @@ If a pull request build fails, do not merge until the cause has been corrected a
 
 1. Open the pull request's **Checks** tab, or open the repository's **Actions** tab and select the failed **Build and publish portfolio and explorer** run.
 2. Open the failed job and expand the failed step. Read the actual error message rather than relying on the final exit code.
-3. In **Actions**, open **Documentation Quality Assurance** for the same pull request and revision. Wait for the **Consolidate QA reports** job to complete.
-4. On the workflow **Summary** page, consult the consolidated Vale, Lychee, and Markdownlint findings. Alternatively, scroll to **Artifacts** and download `documentation-qa-report.zip`, which contains `documentation-qa.md`. Individual reports remain available for troubleshooting. Reports are retained for 30 days.
+3. Open [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml), select the run for the same pull request and revision, and wait for the **Consolidate QA reports** job to complete. See [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings) for detailed navigation.
+4. In the individual run, select **Summary** in the left sidebar above the jobs list, then consult the consolidated Vale, Lychee, and Markdownlint findings. Alternatively, scroll to **Artifacts** and download `documentation-qa-report.zip`, which contains `documentation-qa.md`. Individual reports remain available for troubleshooting. Reports are retained for 30 days.
 5. Correlate relevant findings with the build error. QA reports are advisory and do not replace the Docusaurus build logs; a successful QA workflow does not establish that the website builds successfully. If a report is unavailable, inspect the corresponding QA job logs.
 6. Correct the source on `content`, commit the changes, and review the new QA reports and build results before merging.
 
