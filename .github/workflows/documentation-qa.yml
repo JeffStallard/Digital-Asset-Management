@@ -146,3 +146,42 @@ jobs:
           path: qa-output/documentation-qa.md
           retention-days: 30
           if-no-files-found: error
+
+  review-log:
+    name: Append report to permanent QA review issue
+    needs: [report]
+    if: ${{ always() && needs.report.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: documentation-qa-report
+          path: qa-output
+      - name: Append report and reopen review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_ISSUE: '97'
+          QA_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          issue = os.environ["QA_ISSUE"]
+          report = pathlib.Path("qa-output/documentation-qa.md").read_text()
+          header = (
+              f"## QA review - {os.environ['QA_REVISION']}\n\n"
+              f"Event: {os.environ['GITHUB_EVENT_NAME']} | Ref: {os.environ['GITHUB_REF']}\n\n"
+              f"[Workflow run]({os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}) "
+              f"(attempt {os.environ['GITHUB_RUN_ATTEMPT']})\n\n"
+          )
+          # Keep each comment below GitHub's body limit, preserving all report text.
+          chunks = [report[i:i+45000] for i in range(0, len(report), 45000)] or [""]
+          for i, chunk in enumerate(chunks, 1):
+              fence = "~" * max(4, max((len(x) for x in __import__('re').findall(r'~+', chunk)), default=0) + 1)
+              body = header + f"Report part {i}/{len(chunks)}\n\n" + fence + "text\n" + chunk + "\n" + fence
+              subprocess.run(["gh", "issue", "comment", issue, "--repo", repo, "--body-file", "-"], input=body, text=True, check=True)
+          subprocess.run(["gh", "api", "--method", "PATCH", f"repos/{repo}/issues/{issue}", "-f", "state=open", "--silent"], check=True)
+          PY
