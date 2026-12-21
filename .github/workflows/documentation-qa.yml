@@ -13,30 +13,65 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Check prose
+      - name: Check prose and capture report
         continue-on-error: true
-        uses: errata-ai/vale-action@v2
-        with:
-          files: '["portfolio-site/src/pages", "portfolio-site/blog"]'
-          reporter: github-annotations
-          fail_on_error: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p qa-reports
+          (
+            set -e
+            gh release download --repo errata-ai/vale --pattern '*Linux_64-bit.tar.gz' --dir "$RUNNER_TEMP"
+            tar -xzf "$RUNNER_TEMP"/Vale_*Linux_64-bit.tar.gz -C "$RUNNER_TEMP"
+            "$RUNNER_TEMP/vale" sync
+            "$RUNNER_TEMP/vale" portfolio-site/src/pages portfolio-site/blog
+          ) 2>&1 | tee qa-reports/vale.txt
+          status=${PIPESTATUS[0]}
+          echo "Exit status: $status" | tee -a qa-reports/vale.txt
+          exit "$status"
+      - name: Upload Vale report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vale-report
+          path: qa-reports/vale.txt
+          if-no-files-found: error
+          retention-days: 30
   links:
     name: Lychee - external links
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Check external URLs
+        id: lychee
         continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:
           args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md"'
+          format: markdown
+          output: lychee/out.md
           fail: true
       - name: Publish link report
         if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.lychee.outcome }}
         run: |
-          if [ -f lychee/out.md ]; then cat lychee/out.md >> "$GITHUB_STEP_SUMMARY"; fi
+          mkdir -p qa-reports
+          if [ -f lychee/out.md ]; then
+            cp lychee/out.md qa-reports/lychee.md
+          else
+            printf 'No Lychee report was generated. Check the workflow logs for setup or execution errors.\n' > qa-reports/lychee.md
+          fi
+          printf '\nCheck outcome: %s\n' "$CHECK_OUTCOME" >> qa-reports/lychee.md
+          cat qa-reports/lychee.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Lychee report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-report
+          path: qa-reports/lychee.md
+          if-no-files-found: error
+          retention-days: 30
   markdown:
     name: Markdownlint - source conventions
     runs-on: ubuntu-latest
@@ -45,6 +80,22 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: Check Markdown
+      - name: Check Markdown and capture report
         continue-on-error: true
-        run: npx --yes markdownlint-cli@0.45.0 --config .markdownlint.json "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md"
+        run: |
+          mkdir -p qa-reports
+          npx --yes markdownlint-cli@0.45.0 --config .markdownlint.json "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md" 2>&1 | tee qa-reports/markdownlint.txt
+          status=${PIPESTATUS[0]}
+          if [ "$status" -eq 0 ] && [ ! -s qa-reports/markdownlint.txt ]; then
+            echo "No Markdownlint findings." | tee -a qa-reports/markdownlint.txt
+          fi
+          echo "Exit status: $status" | tee -a qa-reports/markdownlint.txt
+          exit "$status"
+      - name: Upload Markdownlint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: markdownlint-report
+          path: qa-reports/markdownlint.txt
+          if-no-files-found: error
+          retention-days: 30
