@@ -15,8 +15,8 @@ Selected examples of customer-facing software documentation and documentation op
   <p>a live repository browser that demonstrates content organization, searchable metadata and supported text content, filtering, document previews, and GitHub-based publishing.</p>
   <div className="sample-tags"><span>Information Architecture</span><span>Git</span><span>CI/CD</span><span>REST API</span></div>
   <div className="portfolio-actions">
-    <a className="button button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/?kind=portfolio">Launch application →</a>
-    <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management">View the source repository</a>
+    <a className="button button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/?kind=portfolio" target="_blank" rel="noopener noreferrer">Launch application →</a>
+    <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management" target="_blank" rel="noopener noreferrer">View the source repository</a>
   </div>
 </div>
 
