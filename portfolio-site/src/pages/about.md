@@ -1,17 +1,17 @@
 ---
 title: About
-description: Professional background and documentation experience of Jeffrey M Stallard.
+description: My professional background and documentation experience.
 ---
 
 # About
 
-Jeffrey M Stallard is a Senior Technical Writer and Information Manager based in central Ohio with approximately 30 years of experience in enterprise ERP software.
+I am a Senior Technical Writer and Information Manager based in central Ohio with approximately 30 years of experience in enterprise ERP software.
 
 ## Professional background
 
-His career includes a 25-year tenure at Infor documenting SyteLine/CloudSuite Industrial, a SQL-based enterprise ERP platform. His responsibilities included writing and maintaining documentation, managing the monthly publication of an enterprise help system containing more than 22,000 pages, and improving documentation standards, tooling, and workflows.
+My career includes a 25-year tenure at Infor documenting SyteLine/CloudSuite Industrial, a SQL-based enterprise ERP platform. My responsibilities included writing and maintaining documentation, managing the monthly publication of an enterprise help system containing more than 22,000 pages, and improving documentation standards, tooling, and workflows.
 
-At The Lake Companies, he served as the sole technical writer supporting four software products. He led the migration of online help from Adobe RoboHelp to Document360, managed Git-based documentation workflows, and used AI-assisted verification to check documentation against source code.
+At The Lake Companies, I served as the sole technical writer supporting four software products. I led the migration of online help from Adobe RoboHelp to Document360, managed Git-based documentation workflows, and used AI-assisted verification to check documentation against source code.
 
 ## Areas of focus
 

@@ -24,7 +24,7 @@ export default function Home() {
             <div>
             <p className="portfolio-kicker">TECHNICAL COMMUNICATION • INFORMATION MANAGEMENT</p>
             <h1>Jeffrey M Stallard</h1>
-            <p className="portfolio-lead">Senior technical writer with approximately 30 years of experience creating, organizing, and maintaining enterprise software documentation.</p>
+            <p className="portfolio-lead">Senior Technical Writer who owns the end-to-end enterprise ERP documentation lifecycle, lends expertise to customer-facing departments to help solve their content problems, and develops human-in-the-loop AI workflows with human validation checkpoints.</p>
             <div className="portfolio-actions">
               <Link className="button button--primary button--lg" to="/portfolio/">View writing samples</Link>
               <Link className="button button--primary button--lg" href="https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf">View resume</Link>
