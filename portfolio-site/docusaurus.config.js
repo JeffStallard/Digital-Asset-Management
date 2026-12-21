@@ -44,7 +44,7 @@ const config = {
       links: [
         {title: 'Explore', items: [
           {label: 'About', to: '/about/'}, {label: 'Resume', href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf'},
-          {label: 'Portfolio', to: '/portfolio/'}, {label: 'Blog', to: '/blog/'},
+          {label: 'Portfolio', to: '/portfolio/'}, {label: 'Blog', to: '/blog/'}, {label: 'Site Map', href: '/Digital-Asset-Management/site-map.html'},
         ]},
         {title: 'Project', items: [
           {label: 'Repository Explorer', href: 'https://jeffstallard.github.io/Digital-Asset-Management/'},
