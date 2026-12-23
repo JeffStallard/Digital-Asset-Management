@@ -14,12 +14,15 @@ Central Ohio
 Technical Writer and Knowledge Manager who takes independent ownership of enterprise documentation environments, partners with Marketing, Sales, and Support to identify content needs, and improves information management through modernized systems, streamlined processes, and emerging AI technologies, with the ultimate goal of helping people find and use the information they need. I have five years of experience with Infor authoring structured DITA XML content within the global Documentation department, as well as many years at both Infor and The Lake Companies implementing a docs-as-code approach to content management. More recently, at The Lake Companies, I designed best practices for integrating AI into my product cycle without losing human control and oversight.
 
 ##Documentation Expertise
+
 Software Documentation |Docs-as-Code Practices | Setup & Troubleshooting Guides | Release Notes | Knowledge Management | Technical Editing & QA | SME Interviews | Requirements Research | Content Governance | Documentation Planning | Documentation Automation | Agile/Scrum Workflows
 
 ##Coding Standards
+
 DITA XML | Python | Javascript | Markdown | HTML | CSS 
 
 ##Tool Experience
+
 Git | Confluence | Jira | Document360 | SharePoint | Claude | ChatGPT |Adobe RoboHelp | Ixiasoft CCMS | Adobe FrameMaker | Visio | SharePoint | Word | Excel
 
 ## Professional experience
@@ -55,7 +58,9 @@ Git | Confluence | Jira | Document360 | SharePoint | Claude | ChatGPT |Adobe Rob
 - Strengthened documentation quality by mentoring writers, resolving complex content and publishing issues, and training the writing team during rollout of a new documentation tool.
 
 ##Leadership Experience
+
 ###Search and Rescue Ohio | Group Training Officer | 2009-2025
+
 - Preserved organizational consistency by serving as the training liaison for our parent organization, the Appalachian Search and Rescue Conference.
 - Managed creation of onboarding procedures and classes. Coordinated instructors and SMEs, training locations and access, and equipment readiness.
 - Taught courses in patient evacuation, land navigation, search management, and clue awareness.
@@ -69,4 +74,3 @@ Git | Confluence | Jira | Document360 | SharePoint | Claude | ChatGPT |Adobe Rob
 - Section 508 Compliance Training - Dept. of Homeland Security
 - Bachelor of Arts, English — The Ohio State University
 - Associate of Arts — Columbus State Community College
-
