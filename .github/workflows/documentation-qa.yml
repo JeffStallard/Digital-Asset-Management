@@ -84,7 +84,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p qa-reports
-          npx --yes markdownlint-cli@0.45.0 --config .markdownlint.json "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md" 2>&1 | tee qa-reports/markdownlint.txt
+          npx --yes markdownlint-cli@0.50.1 --config .markdownlint.json "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md" 2>&1 | tee qa-reports/markdownlint.txt
           status=${PIPESTATUS[0]}
           if [ "$status" -eq 0 ] && [ ! -s qa-reports/markdownlint.txt ]; then
             echo "No Markdownlint findings." | tee -a qa-reports/markdownlint.txt
