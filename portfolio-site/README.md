@@ -17,7 +17,7 @@ Use Node.js 20 or later (the CI workflow uses Node.js 22). For a production buil
 ## Editing content
 
 - `src/pages/about.md` — About
-- `src/resume/Jeffrey M Stallard Resume.pdf` — Resume linked from the site navigation and home page; replace this PDF to update the linked resume. The previous `src/pages/resume.md` is retained but no longer linked from the site.
+- `src/resume/Jeffrey M Stallard Resume.pdf` — Resume linked from the site navigation and home page; replace this PDF to update the linked resume.
 - `src/pages/portfolio.md` — Portfolio and links to existing files in `src/Portfolio/`
 - `blog/YYYY-MM-DD-title.md` — blog posts
 - `src/pages/index.jsx` — home
