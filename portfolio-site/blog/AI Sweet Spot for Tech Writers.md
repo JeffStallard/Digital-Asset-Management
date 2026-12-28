@@ -9,7 +9,7 @@ For the past year, I've been thinking about how Technical Writers can best work 
 - Agentic: AI can help us accomplish.
 - Semi-Autonomous: AI can accomplish things on our behalf without displacing our cognition.
 
-By restricting its autonomy a little bit, I've been able to preserve the tight partnership between human and AI that I think is crucial for not only mitigating risk, but also preserving our own cognitive health. If I want an application don't know how to code, I can have AI do everything, and my situation might become functionally better, but my mind is now relatively weaker (functionality/congnition), but if I, for example, refine the requirements with AI, have it explain why it thinks C++ (or whatever) is the best language to code it in, then have it give me a high-level walkthrough of the code, then I've still not had to perform any coding, but I've now increased my knowledge of this thing that I've created, which is always a good thing. And I say that as someone who has absolutely zero interest in coding (I took one course in college said "Nope!").
+By restricting its autonomy a little bit, I've been able to preserve the tight partnership between human and AI that I think is crucial for not only mitigating risk, but also preserving our own cognitive health. If AI builds an application for me and I learn nothing in the process, I've gained functionality but not knowledge, which is dangerous.  However, if I refine the requirements with AI, have it explain why it thinks whatever language is the best, then have it give me a high-level walkthrough of the code, then I've still not had to perform any coding, but my knowledge is much higher for very little extra work. And I say that as someone who has absolutely zero interest in coding (I took one course in college said "Nope!").
 
 This is the part where I asked AI for some help ironing out my thinking on this. Some of what it said wasn't helpful, but I think this table that it generated is helpful.
 | | Chatbot | Collaborative agent | Fully autonomous agent |
@@ -21,6 +21,8 @@ This is the part where I asked AI for some help ironing out my thinking on this.
 | Productivity potential | Incremental | Substantial | Potentially substantial |
 | Risk of undetected errors | Lower with careful review | Managed through validation | Potentially high |
 
-I thought it was a big dry, so I went through about four rounds of refinement with AI to give it a little more punch. In a few of them, I gave it some ideas, and in one I asked it for some ideas on how to achieve my objective. The result was this, which I think makes the point a little better, not just because of the way it communicates the table, but because it demonstrates the close coordination between human and AI that I think is crucial for Technical Writers:
+I thought it was a big dry, so I went through about four rounds of refinement with AI to give it a little more punch. In a few of them, I gave it some ideas, and in one I asked it for some ideas on how to achieve my objective. The result was this infographic. The process of creating it is itself an example of the kind of human-AI partnership I'm advocating. I established the objective, AI proposed solutions, and through several iterations we arrived at something that neither of us would necessarily have produced independently.
 
 ![AI Utilization Models for Technical Writers](./images/AI%20Sweet%20Spot%20Infographic.png)
+
+Maybe the question we Tech Writers should be asking isn't how much of our work AI can do, but how much more capable we can become by working alongside it. The former optimizes for the elimination of human effort; the latter optimizes for the extension of human capability, and how could anyone have a problem with that?
