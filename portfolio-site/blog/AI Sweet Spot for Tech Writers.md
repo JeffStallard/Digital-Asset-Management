@@ -3,9 +3,9 @@ title: AI Sweet Spot for Tech. Writers
 slug: ai-sweet-spot-for-tech-writers
 ---
 
-For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information. None of this is revolutionary of course, but as some person at some time wrote:
+For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information. I'm sure none of this is revolutionary, but the process by which we reach conclusions should be wholly our own, even if the conclusion is ubiquitous. Or, to quote Heinlein:
 
-> *"There are a thousand and one gates leading into the orchard of mystical truth. Every human being has his own gate. We must never make the mistake of wanting to enter the orchard by any gate but our own. To do this is dangerous for the one who enters and also for those who are already there."*
+> *"If I told you, you would not know. You would have only been told. Study it thoroughly, then I will ask you, and then you will know."*
 
 Okay, so English major geekout moments aside, how do we find that sweet spot? I've been thinking about that for a while, and looking back on my AI success stories, I think these three words, while not revolutionary, the place where we want to  operate: Generative, Agentic, and Semi-Autonomous.
 
