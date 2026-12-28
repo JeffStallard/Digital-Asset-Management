@@ -29,6 +29,8 @@ jobs:
         run: |
           mkdir -p _site/portfolio-site
           cp -a docs/. _site/
+          cp -a portfolio-site/src/Portfolio _site/Portfolio
+          cp -a portfolio-site/src/resume _site/resume
           cp -a portfolio-site/build/. _site/portfolio-site/
           touch _site/.nojekyll
           if ! command -v pdftoppm >/dev/null; then

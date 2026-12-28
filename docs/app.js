@@ -10,9 +10,9 @@ const pathUrl = (base,path) => base + path.split('/').map(encodeURIComponent).jo
 const sizeLabel = n => n < 1000 ? `${n} B` : n < 1e6 ? `${(n/1000).toFixed(1)} KB` : `${(n/1e6).toFixed(1)} MB`;
 const dateLabel = v => v ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(new Date(v)) : '';
 const isTextFile = path => /\.(md|markdown|txt|csv|tsv|json|ya?ml|xml|html?|css|js|mjs|ts|py|svg|ini|toml|rst)$/i.test(path) || /(^|\/)(license|notice|makefile)$/i.test(path);
-const isPortfolioFile = path => path.startsWith('docs/Portfolio/');
+const isPortfolioFile = path => path.startsWith('portfolio-site/src/Portfolio/');
 const isSiteFile = path => !isPortfolioFile(path) && /^(docs\/|portfolio-site\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
-const folderLabel = folder => folder==='docs/Portfolio'||folder.startsWith('docs/Portfolio/')?folder.slice('docs/'.length):folder;
+const folderLabel = folder => folder==='portfolio-site/src/Portfolio'||folder.startsWith('portfolio-site/src/Portfolio/')?folder.slice('portfolio-site/src/'.length):folder;
 const fileType = path => ({md:'Markdown',markdown:'Markdown',csv:'CSV',tsv:'TSV',json:'JSON',pdf:'PDF',docx:'Word',doc:'Word',xlsx:'Excel',xls:'Excel',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Image',svg:'Image',txt:'Text'})[path.split('.').pop().toLowerCase()] || path.split('.').pop().toUpperCase();
 const fileSummary = file => {
   if(file.path==='README.md')return 'Repository purpose, project phases, and guidance for managing the work.';
@@ -204,7 +204,7 @@ async function openPreview(item){
   $('#preview-footer-note').textContent='Preview of the repository file.';
   const type=item.type,text=item.text||'';
   if(type==='Image'){$('#preview-body').innerHTML=`<img src="${escapeHtml(pathUrl(rawRoot,item.path))}" alt="${escapeHtml(item.title)}">`;}
-  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(isPortfolioFile(item.path)?pathUrl('./',item.path.slice('docs/'.length)):pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
+  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(isPortfolioFile(item.path)?pathUrl('./',item.path.slice('portfolio-site/src/'.length)):pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
   else if(text){
    if(type==='Markdown')$('#preview-body').innerHTML=markdown(text);
    else if(type==='CSV'||type==='TSV')$('#preview-body').innerHTML=csvPreview(text,type==='TSV'?'\t':',');
