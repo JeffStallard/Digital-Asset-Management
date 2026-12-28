@@ -5,7 +5,7 @@ slug: ai-sweet-spot-for-tech-writers
 
 For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information.
 
-It occurred to me that what I've been wrestling with is essentially a modern application of Aristotle's Golden Mean. Aristotle believed that virtue often lay somewhere between two extremes, deficiency and excess. Courage, for example, lies somewhere between cowardice and recklessness. What's particularly interesting about his philosophy is that the ideal isn't necessarily the midpoint between the two extremes. Finding that point requires judgment, and I think that's particularly relevant to how we work with AI.
+It occurred to me that what I've been wrestling with is essentially a modern application of Aristotle's Golden Mean. Aristotle believed that virtue (not moral virtue, but rather excellence of purpose) often lay somewhere between two extremes, deficiency and excess. Courage, for example, lies somewhere between cowardice and recklessness. What's particularly interesting about his philosophy is that the ideal isn't necessarily the midpoint between the two extremes. Finding that point requires judgment, and I think that's particularly relevant to how we work with AI.
 
 I'm sure none of this is revolutionary, but I think the process by which we reach conclusions is important, even if the conclusions themselves are ubiquitous. Or, to quote Heinlein:
 
