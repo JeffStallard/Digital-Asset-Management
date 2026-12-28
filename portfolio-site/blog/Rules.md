@@ -1,5 +1,5 @@
 ---
-date: 2026-12-15
+date: 2026-12-12
 ---
 
 Do users/readers care at all whether or not we punctuate at the end of each bullet point or not, or whether we end sentences with prepositions?
