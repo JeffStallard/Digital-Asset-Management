@@ -1,4 +1,5 @@
 ---
+date: 2026-12-26
 title: AI Sweet Spot for Tech. Writers
 slug: ai-sweet-spot-for-tech-writers
 ---
