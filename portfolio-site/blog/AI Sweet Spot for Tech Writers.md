@@ -25,4 +25,4 @@ I thought it was a big dry, so I went through about four rounds of refinement wi
 
 ![AI Utilization Models for Technical Writers](./images/AI%20Sweet%20Spot%20Infographic.png)
 
-Maybe the question we Tech Writers should be asking isn't how much of our work AI can do, but how much more capable we can become by working alongside it. The former optimizes for the elimination of human effort; the latter optimizes for the extension of human capability, and how could anyone have a problem with that?
+Maybe the question we Tech Writers should be asking isn't how much of our work AI can do, but how much more capable we can become by working alongside it. Both answers increase efficiency, but the former promotes human capability, while the latter inhibits it.
