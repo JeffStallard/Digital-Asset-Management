@@ -8,7 +8,7 @@ Open the [Repository Explorer](https://jeffstallard.github.io/Digital-Asset-Mana
 
 Browse live project tasks and repository files, search issue descriptions and supported text file contents, and filter by open/closed state, file type, or folder. Select a result for a preview and a link to GitHub. Use the project board for workflow statuses and editing.
 
-The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Portfolio assets in docs/Portfolio are included; other website source files in docs are excluded from browsing.
+The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Portfolio assets in portfolio-site/src/Portfolio are included; other website source files in docs are excluded from browsing.
 
 The Explorer source is in [docs](docs/). The separate [Docusaurus portfolio source](portfolio-site/) includes About, Resume, Portfolio, and Blog pages. See its README for setup and GitHub Pages deployment instructions. The custom publishing workflow preserves the Explorer at its existing URL and adds the portfolio under `/portfolio-site/`.
 

@@ -1,4 +1,5 @@
 ---
+date: 2026-12-10
 slug: about-this-blog
 title: About this blog
 description: An introduction to the topics covered by this professional portfolio blog.
