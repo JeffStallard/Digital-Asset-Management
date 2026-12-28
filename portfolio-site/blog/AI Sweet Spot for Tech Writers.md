@@ -3,7 +3,11 @@ title: AI Sweet Spot for Tech. Writers
 slug: ai-sweet-spot-for-tech-writers
 ---
 
-For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information. So how do we find that sweet spot? I've been thinking about that for a while, and looking back on my AI success stories, I think these three words, while not revolutionary, the place where we want to  operate: Generative, Agentic, and Semi-Autonomous.
+For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information. None of this is revolutionary of course, but as some person at some time wrote:
+
+> *This is an indented and italicized paragraph.*"There are a thousand and one gates leading into the orchard of mystical truth. Every human being has his own gate. We must never make the mistake of wanting to enter the orchard by any gate but our own. To do this is dangerous for the one who enters and also for those who are already there."
+
+Okay, so English major geekout moments aside, how do we find that sweet spot? I've been thinking about that for a while, and looking back on my AI success stories, I think these three words, while not revolutionary, the place where we want to  operate: Generative, Agentic, and Semi-Autonomous.
 
 - Generative: AI can help us create new information or ways of expressing it.
 - Agentic: AI can help us accomplish.
@@ -21,7 +25,7 @@ This is the part where I asked AI for some help ironing out my thinking on this.
 | Productivity potential | Incremental | Substantial | Potentially substantial |
 | Risk of undetected errors | Lower with careful review | Managed through validation | Potentially high |
 
-I thought it was a big dry, so I went through about four rounds of refinement with AI to give it a little more punch. In a few of them, I gave it some ideas, and in one I asked it for some ideas on how to achieve my objective. The result was this infographic. The process of creating it is itself an example of the kind of human-AI partnership I'm advocating. I established the objective, AI proposed solutions, and through several iterations we arrived at something that neither of us would necessarily have produced independently.
+I thought it was a bit dry, so I went through about four rounds of refinement with AI to give it a little more punch. In a few of them, I gave it some ideas, and in one I asked it for some ideas. The result was this infographic. The process of creating it is itself an example of the kind of human-AI partnership I'm promoting. I established the objective, AI proposed solutions, and through several iterations we arrived at something that neither of us would necessarily have produced independently.
 
 ![AI Utilization Models for Technical Writers](./images/AI%20Sweet%20Spot%20Infographic.png)
 
