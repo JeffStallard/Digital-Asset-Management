@@ -1,4 +1,6 @@
 ---
+title: Mistakes
+slug: mistakes
 date: 2026-12-17
 ---
 
