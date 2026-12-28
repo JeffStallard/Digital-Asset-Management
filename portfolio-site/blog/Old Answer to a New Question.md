@@ -1,7 +1,7 @@
 ---
 date: 2026-12-26
-title: AI Sweet Spot for Tech. Writers
-slug: ai-sweet-spot-for-tech-writers
+title: Old Answer to New Question
+slug: old-answer-to-new-question
 ---
 
 For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information.
