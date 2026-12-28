@@ -21,3 +21,7 @@ This is the part where I asked AI for some help ironing out my thinking on this.
 | Human oversight | Continuous interaction | Strategic checkpoints | Limited intervention |
 | Productivity potential | Incremental | Substantial | Potentially substantial |
 | Risk of undetected errors | Lower with careful review | Managed through validation | Potentially high |
+
+I thought it was a big dry, so I went through about four rounds of refinement with AI to give it a little more punch. In a few of them, I gave it some ideas, and in one I asked it for some ideas on how to achieve my objective. The result was this, which I think makes the point a little better, not just because of the way it communicates the table, but because it demonstrates the close coordination between human and AI that I think is crucial for Technical Writers:
+
+![AI Utilization Models for Technical Writers](./images/AI%20Sweet%20Spot%20Infographic.png)
