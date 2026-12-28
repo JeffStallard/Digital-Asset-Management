@@ -3,13 +3,13 @@ title: AI Sweet Spot for Tech. Writers
 slug: ai-sweet-spot-for-tech-writers
 ---
 
-For the past year, I've been thinking about how Technical Writers can work best alongside AI. If we don't use it enough, we're losing those efficiencies, and if we use it too much, we're not doing out job, which is to communicate information in a clear, concise, and unambiguous manner (sometimes AI fulfills those requirements, but not usually). So how do we find that sweet spot? I've been thinking about that for a while, and looking back on my AI success stories, I think these three words, while not revolutionary, the place where we want to  operate: Generative, Agentic, and Semi-Autonomous.
+For the past year, I've been thinking about how Technical Writers can best work alongside AI. If we underutilize it, we sacrifice potential efficiencies. If we rely on it too heavily, we make our jobs as editors more difficult, not only because it's harder to spot inaccuracies, but also because we aren't as familiar with the material or the flow of information. So how do we find that sweet spot? I've been thinking about that for a while, and looking back on my AI success stories, I think these three words, while not revolutionary, the place where we want to  operate: Generative, Agentic, and Semi-Autonomous.
 
-Generative - You want AI to be able to synthesize or transform information, so it can help you edit an existing bit of text, or come up with new ideas for how to present an idea.
+- Generative: AI can help us create new information or ways of expressing it.
+- Agentic: AI can help us accomplish.
+- Semi-Autonomous: AI can accomplish things on our behalf without displacing our cognition.
 
-Agentic - It should be able to actually do stuff instead of just talk to you.
-
-Semi-Autonomous - Being able to delegate is the big efficiency gain, in my experience at least, but it's also where most of the risk lies. By restricting its autonomy a little bit, I've been able to preserve the tight partnership between human and AI that I think is crucial for not only mitigating risk, but also preserving our own cognitive health. If I want an application don't know how to code, I can have AI do everything, and my situation might become functionally better, but my mind is now relatively weaker (functionality/congnition), but if I iterate the requirements with AI, have it explain why it thinks C++ (or whatever) is the best language to code it in, then have it give me a high-level walkthrough of the code, then I've still not done any coding, but I've increased my own cognitive ability.
+By restricting its autonomy a little bit, I've been able to preserve the tight partnership between human and AI that I think is crucial for not only mitigating risk, but also preserving our own cognitive health. If I want an application don't know how to code, I can have AI do everything, and my situation might become functionally better, but my mind is now relatively weaker (functionality/congnition), but if I, for example, refine the requirements with AI, have it explain why it thinks C++ (or whatever) is the best language to code it in, then have it give me a high-level walkthrough of the code, then I've still not had to perform any coding, but I've now increased my knowledge of this thing that I've created, which is always a good thing. And I say that as someone who has absolutely zero interest in coding (I took one course in college said "Nope!").
 
 This is the part where I asked AI for some help ironing out my thinking on this. Some of what it said wasn't helpful, but I think this table that it generated is helpful.
 | | Chatbot | Collaborative agent | Fully autonomous agent |
