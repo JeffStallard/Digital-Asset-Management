@@ -23,7 +23,21 @@ const fileSummary = file => {
   const text=(file.text||'').replace(/^#+\s*/gm,'').replace(/\s+/g,' ').trim();
   return text.slice(0,210) || `${fileType(file.path)} file in ${file.path.includes('/')?file.path.slice(0,file.path.lastIndexOf('/')):'the repository root'}.`;
 };
-export function taskDetails(body){return String(body||'').split(/\n## Tracking\b/)[0].replace(/^## Task details\s*/,'').replace(/<!--[^]*?-->/g,'').trim();}
+export function taskDetails(body){
+ let value=String(body||'').split(/\n## Tracking\b/)[0].replace(/^## Task details\s*/,'').replace(/<!--[^]*?-->/g,'').trim();
+ // Some descriptions are pasted as full HTML documents. Convert their text
+ // before rendering; the Markdown renderer still escapes every plain token.
+ if(/^\s*(?:<!doctype html[^>]*>\s*)?<html\b|^\s*<body\b/i.test(value)){
+  value=value.replace(/<(script|style|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'')
+    .replace(/<h([1-6])\b[^>]*>/gi,(_,n)=>'\n'+'#'.repeat(+n)+' ')
+    .replace(/<li\b[^>]*>/gi,'\n- ')
+    .replace(/<\/(?:p|div|li|h[1-6]|tr)>|<br\s*\/?>/gi,'\n')
+    .replace(/<[^>]*>/g,'')
+    .replace(/&(amp|lt|gt|quot|apos|nbsp|#39);/g,(_,key)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ','#39':"'"})[key])
+    .replace(/\n[ \t]*\n[ \t]*\n/g,'\n\n').trim();
+ }
+ return value;
+}
 export function parseCsv(text,separator=','){
   const rows=[];let row=[],value='',quoted=false;
   for(let i=0;i<text.length;i++){
@@ -44,7 +58,7 @@ const state={kind:['all','tasks','files',...(CONFIG.portfolioPath?['portfolio']:
 let dataset=null,items=[],lastFocused=null,refreshing=false,partialWarnings=[];
 
 function buildItems(data){
- const tasks=data.tasks.map(t=>({...t,kind:'task',key:`task-${t.number}`,details:taskDetails(t.body),searchText:normalize(`${t.title} ${t.body} ${(t.labels||[]).join(' ')} ${t.milestone||''}`)}));
+ const tasks=data.tasks.map(t=>({...t,kind:'task',key:`task-${t.number}`,details:taskDetails(t.body),searchText:normalize(`${t.title} ${taskDetails(t.body)} ${(t.labels||[]).join(' ')} ${t.milestone||''}`)}));
  const files=data.files.filter(f=>!isSiteFile(f.path)).map(f=>({...f,kind:'file',key:`file-${f.path}`,title:titleForFile(f.path),type:fileType(f.path),folder:f.path.includes('/')?f.path.slice(0,f.path.lastIndexOf('/')):'Repository root',summary:fileSummary(f),searchText:normalize(`${f.path} ${fileSummary(f)} ${f.text||''}`)}));
  return [...tasks,...files];
 }
@@ -87,7 +101,7 @@ function filteredItems(){
 function card(item){
  const task=item.kind==='task',status=task?(item.state==='closed'?'Closed':'Open'):item.type;
  const sub=task?`Issue #${item.number}${CONFIG.showMilestones&&item.milestone?' · '+item.milestone:''}`:folderLabel(item.folder);
- const summary=task?(item.details||'Open this task to see its tracking details and GitHub discussion.'):item.summary;
+ const summary=task?(item.details.replace(/^#+\s*/gm,'').replace(/\s+/g,' ').trim().slice(0,240)||'Open this task to see its tracking details and GitHub discussion.'):item.summary;
  return `<button class="item" data-key="${escapeHtml(item.key)}" aria-label="Preview ${escapeHtml(item.title)}"><span class="item-icon ${task?'task '+(item.state==='closed'?'closed':''):''}">${svg(task?(item.state==='closed'?'closed':'task'):'file')}</span><span class="item-text"><span class="item-top">${task?'PROJECT TASK':'REPOSITORY FILE'}<span aria-hidden="true">/</span>${escapeHtml(sub)}</span><h3>${highlight(item.title)}</h3><p>${highlight(summary)}</p></span><span class="item-side"><span class="pill ${task?item.state:''}">${status}</span><span class="item-date">${task?`Updated ${dateLabel(item.updatedAt)}`:sizeLabel(item.size||0)}</span></span></button>`;
 }
 function saveLocation(){
