@@ -7,7 +7,7 @@ description: Selected examples of enterprise software documentation and informat
 
 Selected examples of customer-facing software documentation and documentation operations. The online help systems are team or company publications where applicable; the links identify documentation environments supported during the relevant employment, rather than claiming individual authorship of every page.
 
-## Information Management Project
+## Featured Projects
 
 <div className="sample-feature">
   <p className="sample-eyebrow">FEATURED PROJECT</p>
@@ -18,6 +18,17 @@ Selected examples of customer-facing software documentation and documentation op
     <a className="button button--primary" href="https://jeffstallard.github.io/Digital-Asset-Management/?kind=portfolio" target="_blank" rel="noopener noreferrer">Launch application →</a>
     <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management" target="_blank" rel="noopener noreferrer">View the source repository</a>
     <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Digital-Asset-Management/blob/main/Documentation/Pipeline.md" target="_blank" rel="noopener noreferrer">View Publishing Pipeline</a>
+  </div>
+</div>
+
+<div className="sample-feature">
+  <p className="sample-eyebrow">IN DEVELOPMENT</p>
+  <h3>Touched with Fire: Perryville — Online Help</h3>
+  <p>Developing concise, visual player-facing documentation for a historically realistic Civil War strategy game. The Repository Explorer showcases the development backlog, documentation structure, and approved reference material as the project evolves.</p>
+  <div className="sample-tags"><span>Online Help</span><span>Information Architecture</span><span>Visual Documentation</span><span>GitHub</span></div>
+  <div className="portfolio-actions">
+    <a className="button button--primary" href="https://jeffstallard.github.io/Perryville/" target="_blank" rel="noopener noreferrer">Launch Repository Explorer →</a>
+    <a className="button button--outline button--primary" href="https://github.com/JeffStallard/Perryville" target="_blank" rel="noopener noreferrer">View the source repository</a>
   </div>
 </div>
 
