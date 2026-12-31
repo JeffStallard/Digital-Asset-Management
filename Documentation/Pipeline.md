@@ -1,5 +1,11 @@
 # Pipeline
 
+## Shared pipeline
+
+This project follows the [shared documentation lifecycle and editorial governance](https://github.com/JeffStallard/Documentation-Pipeline/blob/c68525694a14ed3f816f7d90d39385ee4cd829f6/Documentation/Lifecycle.md). Its QA workflow calls the reusable workflow in that repository at an immutable commit SHA. Project-specific scan paths, editorial and Markdown configuration, QA review issue, publishing workflow, and branch governance remain local.
+
+To upgrade the common QA implementation, update the pinned SHA in `.github/workflows/documentation-qa.yml` on `content`. Review the resulting reports and the project build before merging. The project-specific process below supplements the shared baseline.
+
 ## Table of Contents
 
 - [Branches](#branches)
