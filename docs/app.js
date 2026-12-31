@@ -1,4 +1,7 @@
-const REPO = {owner:'JeffStallard',name:'Digital-Asset-Management',branch:'main'};
+const CONFIG = window.EXPLORER_CONFIG;
+if (!CONFIG?.repository) throw new Error('Repository Explorer configuration is missing.');
+const REPO = CONFIG.repository;
+const CACHE_KEY = `repository-explorer:${REPO.owner}/${REPO.name}/${REPO.branch}:v1`;
 const repoUrl = `https://github.com/${REPO.owner}/${REPO.name}`;
 const apiRoot = `https://api.github.com/repos/${REPO.owner}/${REPO.name}`;
 const rawRoot = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}/`;
@@ -10,19 +13,31 @@ const pathUrl = (base,path) => base + path.split('/').map(encodeURIComponent).jo
 const sizeLabel = n => n < 1000 ? `${n} B` : n < 1e6 ? `${(n/1000).toFixed(1)} KB` : `${(n/1e6).toFixed(1)} MB`;
 const dateLabel = v => v ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(new Date(v)) : '';
 const isTextFile = path => /\.(md|markdown|txt|csv|tsv|json|ya?ml|xml|html?|css|js|mjs|ts|py|svg|ini|toml|rst)$/i.test(path) || /(^|\/)(license|notice|makefile)$/i.test(path);
-const isPortfolioFile = path => path.startsWith('portfolio-site/src/Portfolio/');
-const isSiteFile = path => !isPortfolioFile(path) && /^(docs\/|portfolio-site\/|\.github\/|\.openai\/|\.gitignore$)/.test(path);
-const folderLabel = folder => folder==='portfolio-site/src/Portfolio'||folder.startsWith('portfolio-site/src/Portfolio/')?folder.slice('portfolio-site/src/'.length):folder;
+const isPortfolioFile = path => !!CONFIG.portfolioPath && path.startsWith(CONFIG.portfolioPath + '/');
+const isSiteFile = path => !isPortfolioFile(path) && ((CONFIG.excludePrefixes || []).some(prefix => path.startsWith(prefix)) || (CONFIG.excludeFiles || []).includes(path));
+const folderLabel = folder => CONFIG.portfolioPath && (folder === CONFIG.portfolioPath || folder.startsWith(CONFIG.portfolioPath + '/')) ? folder.slice(CONFIG.portfolioPath.lastIndexOf('/') + 1) : folder;
 const fileType = path => ({md:'Markdown',markdown:'Markdown',csv:'CSV',tsv:'TSV',json:'JSON',pdf:'PDF',docx:'Word',doc:'Word',xlsx:'Excel',xls:'Excel',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Image',svg:'Image',txt:'Text'})[path.split('.').pop().toLowerCase()] || path.split('.').pop().toUpperCase();
 const fileSummary = file => {
-  if(file.path==='README.md')return 'Repository purpose, project phases, and guidance for managing the work.';
-  if(file.path.endsWith('Tasks import.csv'))return 'The task list imported from the spreadsheet. A dated reference, separate from the live issues.';
-  if(file.path.endsWith('Overview import.csv'))return 'The original project overview and progress by phase, captured at migration.';
-  if(file.path.endsWith('Migration manifest.json'))return 'The mapping between original spreadsheet tasks and their GitHub issues.';
+  const special=(CONFIG.fileSummaries || []).find(entry=>entry.exact ? file.path===entry.path : file.path.endsWith(entry.path));
+  if (special) return special.summary;
   const text=(file.text||'').replace(/^#+\s*/gm,'').replace(/\s+/g,' ').trim();
   return text.slice(0,210) || `${fileType(file.path)} file in ${file.path.includes('/')?file.path.slice(0,file.path.lastIndexOf('/')):'the repository root'}.`;
 };
-export function taskDetails(body){return String(body||'').split(/\n## Tracking\b/)[0].replace(/^## Task details\s*/,'').replace(/<!--[^]*?-->/g,'').trim();}
+export function taskDetails(body){
+ let value=String(body||'').split(/\n## Tracking\b/)[0].replace(/^## Task details\s*/,'').replace(/<!--[^]*?-->/g,'').trim();
+ // Some descriptions are pasted as full HTML documents. Convert their text
+ // before rendering; the Markdown renderer still escapes every plain token.
+ if(/^\s*(?:<!doctype html[^>]*>\s*)?<html\b|^\s*<body\b/i.test(value)){
+  value=value.replace(/<(script|style|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'')
+    .replace(/<h([1-6])\b[^>]*>/gi,(_,n)=>'\n'+'#'.repeat(+n)+' ')
+    .replace(/<li\b[^>]*>/gi,'\n- ')
+    .replace(/<\/(?:p|div|li|h[1-6]|tr)>|<br\s*\/?>/gi,'\n')
+    .replace(/<[^>]*>/g,'')
+    .replace(/&(amp|lt|gt|quot|apos|nbsp|#39);/g,(_,key)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ','#39':"'"})[key])
+    .replace(/\n[ \t]*\n[ \t]*\n/g,'\n\n').trim();
+ }
+ return value;
+}
 export function parseCsv(text,separator=','){
   const rows=[];let row=[],value='',quoted=false;
   for(let i=0;i<text.length;i++){
@@ -39,11 +54,11 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const fileName = p => p.split('/').pop();
 const titleForFile = p => fileName(p).replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
 const queryParams = new URLSearchParams(location.search);
-const state={kind:['all','tasks','files','portfolio'].includes(queryParams.get('kind'))?queryParams.get('kind'):'all',query:queryParams.get('q')||'',taskState:['all','open','closed'].includes(queryParams.get('state'))?queryParams.get('state'):'all',types:new Set((queryParams.get('types')||'').split(',').filter(Boolean)),folder:queryParams.get('folder')||'all',sort:['default','name','updated'].includes(queryParams.get('sort'))?queryParams.get('sort'):'default'};
+const state={kind:['all','tasks','files',...(CONFIG.portfolioPath?['portfolio']:[])].includes(queryParams.get('kind'))?queryParams.get('kind'):'all',query:queryParams.get('q')||'',taskState:['all','open','closed'].includes(queryParams.get('state'))?queryParams.get('state'):'all',types:new Set((queryParams.get('types')||'').split(',').filter(Boolean)),folder:queryParams.get('folder')||'all',milestone:CONFIG.showMilestones?(queryParams.get('milestone')||'all'):'all',sort:['default','name','updated'].includes(queryParams.get('sort'))?queryParams.get('sort'):'default'};
 let dataset=null,items=[],lastFocused=null,refreshing=false,partialWarnings=[];
 
 function buildItems(data){
- const tasks=data.tasks.map(t=>({...t,kind:'task',key:`task-${t.number}`,details:taskDetails(t.body),searchText:normalize(`${t.title} ${t.body} ${t.labels.join(' ')}`)}));
+ const tasks=data.tasks.map(t=>({...t,kind:'task',key:`task-${t.number}`,details:taskDetails(t.body),searchText:normalize(`${t.title} ${taskDetails(t.body)} ${(t.labels||[]).join(' ')} ${t.milestone||''}`)}));
  const files=data.files.filter(f=>!isSiteFile(f.path)).map(f=>({...f,kind:'file',key:`file-${f.path}`,title:titleForFile(f.path),type:fileType(f.path),folder:f.path.includes('/')?f.path.slice(0,f.path.lastIndexOf('/')):'Repository root',summary:fileSummary(f),searchText:normalize(`${f.path} ${fileSummary(f)} ${f.text||''}`)}));
  return [...tasks,...files];
 }
@@ -53,6 +68,8 @@ function renderFilters(){
  $('#total-tasks').textContent=tasks.length;$('#open-tasks').textContent=tasks.filter(x=>x.state==='open').length;$('#total-files').textContent=files.length;
  $('#all-count').textContent=items.length;$('#tasks-count').textContent=tasks.length;$('#files-count').textContent=files.length;const portfolioCount=$('#portfolio-count');if(portfolioCount)portfolioCount.textContent=files.filter(f=>isPortfolioFile(f.path)).length;
  $('#state-all-count').textContent=tasks.length;$('#state-open-count').textContent=tasks.filter(x=>x.state==='open').length;$('#state-closed-count').textContent=tasks.filter(x=>x.state==='closed').length;
+ const milestoneSelect=$('#milestone');
+ if(milestoneSelect){const milestones=[...new Set(tasks.map(t=>t.milestone).filter(Boolean))].sort();milestoneSelect.innerHTML='<option value="all">All milestones</option><option value="none">No milestone</option>'+milestones.map(m=>`<option value="m:${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');if(state.milestone!=='all'&&state.milestone!=='none'&&!milestones.includes(state.milestone.slice(2)))state.milestone='all';milestoneSelect.value=state.milestone;}
  const types=[...new Set(files.map(f=>f.type))].sort();
  $('#file-types').innerHTML=types.map(type=>`<label class="filter-option"><span><input type="checkbox" name="file-type" value="${escapeHtml(type)}" ${state.types.has(type)?'checked':''}> ${escapeHtml(type)}</span><span class="count">${files.filter(f=>f.type===type).length}</span></label>`).join('')||'<p class="coverage">No files yet.</p>';
  const folders=[...new Set(files.map(f=>f.folder))].sort();
@@ -70,6 +87,7 @@ function filteredItems(){
   if(state.kind==='tasks'&&i.kind!=='task'||state.kind==='files'&&i.kind!=='file')return false;
   if(state.kind==='portfolio'&&(i.kind!=='file'||!isPortfolioFile(i.path)))return false;
   if(i.kind==='task'&&state.taskState!=='all'&&i.state!==state.taskState)return false;
+  if(state.milestone!=='all'&&(i.kind!=='task'||(state.milestone==='none'?!!i.milestone:`m:${i.milestone}`!==state.milestone)))return false;
   if(i.kind==='file'&&state.types.size&&!state.types.has(i.type))return false;
   if(i.kind==='file'&&state.folder!=='all'&&i.folder!==state.folder)return false;
   return terms.every(term=>i.searchText.includes(term));
@@ -82,12 +100,12 @@ function filteredItems(){
 }
 function card(item){
  const task=item.kind==='task',status=task?(item.state==='closed'?'Closed':'Open'):item.type;
- const sub=task?`Issue #${item.number}`:folderLabel(item.folder);
- const summary=task?(item.details||'Open this task to see its tracking details and GitHub discussion.'):item.summary;
+ const sub=task?`Issue #${item.number}${CONFIG.showMilestones&&item.milestone?' · '+item.milestone:''}`:folderLabel(item.folder);
+ const summary=task?(item.details.replace(/^#+\s*/gm,'').replace(/\s+/g,' ').trim().slice(0,240)||'Open this task to see its tracking details and GitHub discussion.'):item.summary;
  return `<button class="item" data-key="${escapeHtml(item.key)}" aria-label="Preview ${escapeHtml(item.title)}"><span class="item-icon ${task?'task '+(item.state==='closed'?'closed':''):''}">${svg(task?(item.state==='closed'?'closed':'task'):'file')}</span><span class="item-text"><span class="item-top">${task?'PROJECT TASK':'REPOSITORY FILE'}<span aria-hidden="true">/</span>${escapeHtml(sub)}</span><h3>${highlight(item.title)}</h3><p>${highlight(summary)}</p></span><span class="item-side"><span class="pill ${task?item.state:''}">${status}</span><span class="item-date">${task?`Updated ${dateLabel(item.updatedAt)}`:sizeLabel(item.size||0)}</span></span></button>`;
 }
 function saveLocation(){
- const p=new URLSearchParams();if(state.query)p.set('q',state.query);if(state.kind!=='all')p.set('kind',state.kind);if(state.taskState!=='all')p.set('state',state.taskState);if(state.types.size)p.set('types',[...state.types].join(','));if(state.folder!=='all')p.set('folder',state.folder);if(state.sort!=='default')p.set('sort',state.sort);
+ const p=new URLSearchParams();if(state.query)p.set('q',state.query);if(state.kind!=='all')p.set('kind',state.kind);if(state.taskState!=='all')p.set('state',state.taskState);if(state.milestone!=='all')p.set('milestone',state.milestone);if(state.types.size)p.set('types',[...state.types].join(','));if(state.folder!=='all')p.set('folder',state.folder);if(state.sort!=='default')p.set('sort',state.sort);
  history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():'')+location.hash);
 }
 function render(){
@@ -97,16 +115,18 @@ function render(){
  document.querySelectorAll('input[name="file-type"]').forEach(el=>el.checked=state.types.has(el.value));
  document.querySelectorAll('.kind').forEach(el=>{const active=el.dataset.kind===state.kind;el.classList.toggle('active',active);el.setAttribute('aria-pressed',active);});
  $('#state-filter').disabled=state.kind==='files'||state.kind==='portfolio';
+ const milestoneSelect=$('#milestone');if(milestoneSelect){milestoneSelect.value=state.milestone;milestoneSelect.disabled=state.kind==='files'||state.kind==='portfolio';}
  const results=filteredItems();$('#results').innerHTML=results.map(card).join('');$('#empty').hidden=results.length>0;
  $('#result-count').textContent=`${results.length} ${results.length===1?'item':'items'}${state.query?` matching “${state.query}”`:''}`;
- $('#coverage').textContent='Search includes issue descriptions and supported text file content. PDF and Office files are searchable by name. Portfolio files are included; website source files are excluded.'+(partialWarnings.length?' '+partialWarnings.join(' '):'');
+ $('#coverage').textContent='Search includes issue descriptions and supported text file content. PDF and Office files are searchable by name. '+(CONFIG.coverageNote||'Website source files are excluded.')+''+(partialWarnings.length?' '+partialWarnings.join(' '):'');
  saveLocation();
 }
 function selectKind(kind){
  if(kind==='portfolio'){state.query='';state.taskState='all';state.types.clear();state.folder='all';}
+ if(kind==='files'||kind==='portfolio')state.milestone='all';
  state.kind=kind;
 }
-function reset(){state.kind='all';state.query='';state.taskState='all';state.types.clear();state.folder='all';state.sort='default';render();$('#search').focus();}
+function reset(){state.kind='all';state.query='';state.taskState='all';state.types.clear();state.folder='all';state.milestone='all';state.sort='default';render();$('#search').focus();}
 async function fetchJson(url){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/vnd.github+json'},credentials:'omit'});if(!response.ok)throw new Error(response.status===403||response.status===429?'GitHub request limit reached':`GitHub returned ${response.status}`);return await response.json();}finally{clearTimeout(timer);}
@@ -127,13 +147,13 @@ async function refresh(){
   const entries=tree.tree.filter(f=>f.type==='blob'&&!isSiteFile(f.path));
   const files=[];
   for(let i=0;i<entries.length;i+=6)files.push(...await Promise.all(entries.slice(i,i+6).map(readText)));
-  const data={repository:window.REPOSITORY_SNAPSHOT.repository,capturedAt:new Date().toISOString(),files,tasks:issues.filter(i=>!i.pull_request).map(i=>({number:i.number,title:i.title,body:i.body||'',state:i.state,url:i.html_url,createdAt:i.created_at,updatedAt:i.updated_at,labels:i.labels.map(l=>typeof l==='string'?l:l.name)}))};
-  applyData(data);try{sessionStorage.setItem('dam-repository-data-v2',JSON.stringify(data));}catch{}
+  const data={repository:{...REPO,url:repoUrl},capturedAt:new Date().toISOString(),files,tasks:issues.filter(i=>!i.pull_request).map(i=>({number:i.number,title:i.title,body:i.body||'',state:i.state,url:i.html_url,createdAt:i.created_at,updatedAt:i.updated_at,labels:i.labels.map(l=>typeof l==='string'?l:l.name),milestone:i.milestone?.title||null}))};
+  applyData(data);try{sessionStorage.setItem(CACHE_KEY,JSON.stringify(data));}catch{}
   $('#connection').textContent=`Live repository data · Refreshed ${new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(data.capturedAt))}`;
  }catch(error){$('#connection').textContent=`Showing saved repository data from ${dateLabel(dataset.capturedAt)}. ${error.name==='AbortError'?'The connection timed out.':error.message+'.'} You can still browse and search.`;}
  finally{refreshing=false;$('#refresh').disabled=false;}
 }
-function safeLink(href){try{const u=new URL(href,repoUrl+'/blob/main/');return /^https?:$/.test(u.protocol)?u.href:'#';}catch{return '#';}}
+function safeLink(href){try{const u=new URL(href,repoUrl+'/blob/'+REPO.branch+'/');return /^https?:$/.test(u.protocol)?u.href:'#';}catch{return '#';}}
 function inlineMarkdown(text,allowLinks=true){
  const source=String(text??'');
  const plain=value=>escapeHtml(value.replace(/\n/g,' '));
@@ -194,17 +214,17 @@ async function openPreview(item){
  $('#preview-kind').textContent=item.kind==='task'?'PROJECT TASK':'REPOSITORY FILE';$('#preview-title').textContent=item.title;
  $('#download-file').hidden=item.kind==='task';$('#preview-body').innerHTML='';
  if(item.kind==='task'){
-  $('#preview-meta').textContent=`Issue #${item.number} · ${item.state==='closed'?'Closed':'Open'} · Updated ${dateLabel(item.updatedAt)}`;
+  $('#preview-meta').textContent=`Issue #${item.number} · ${item.state==='closed'?'Closed':'Open'}${CONFIG.showMilestones&&item.milestone?' · '+item.milestone:''} · Updated ${dateLabel(item.updatedAt)}`;
   $('#preview-path').textContent=`${REPO.owner} / ${REPO.name}`;
   $('#preview-body').innerHTML=item.details?markdown(item.details):'<p>This task has no additional description. Open it on GitHub to view its tracking information or add details.</p>';
   $('#github-item').href=item.url;$('#preview-footer-note').textContent='Edit details and join the discussion on GitHub.';
  }else{
   $('#preview-meta').textContent=`${item.type} · ${sizeLabel(item.size||0)}`;$('#preview-path').textContent=item.path;
-  $('#github-item').href=pathUrl(repoUrl+'/blob/main/',item.path);$('#download-file').href=pathUrl(rawRoot,item.path);
+  $('#github-item').href=pathUrl(repoUrl+'/blob/'+REPO.branch+'/',item.path);$('#download-file').href=pathUrl(rawRoot,item.path);
   $('#preview-footer-note').textContent='Preview of the repository file.';
   const type=item.type,text=item.text||'';
   if(type==='Image'){$('#preview-body').innerHTML=`<img src="${escapeHtml(pathUrl(rawRoot,item.path))}" alt="${escapeHtml(item.title)}">`;}
-  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(isPortfolioFile(item.path)?pathUrl('./',item.path.slice('portfolio-site/src/'.length)):pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
+  else if(type==='PDF'){$('#preview-body').innerHTML=`<iframe title="PDF preview of ${escapeHtml(item.title)}" src="${escapeHtml(isPortfolioFile(item.path)?pathUrl('./',folderLabel(item.path)):pathUrl(rawRoot,item.path))}"></iframe><p class="preview-notice">If the PDF does not display, use Open raw file.</p>`;}
   else if(text){
    if(type==='Markdown')$('#preview-body').innerHTML=markdown(text);
    else if(type==='CSV'||type==='TSV')$('#preview-body').innerHTML=csvPreview(text,type==='TSV'?'\t':',');
@@ -217,8 +237,9 @@ async function openPreview(item){
 $('#search').addEventListener('input',event=>{state.query=event.target.value;render();});
 document.querySelectorAll('.kind').forEach(button=>button.addEventListener('click',()=>{selectKind(button.dataset.kind);render();}));
 document.querySelectorAll('input[name="state"]').forEach(input=>input.addEventListener('change',()=>{state.taskState=input.value;if(input.value!=='all')state.kind='tasks';render();}));
-$('#file-types').addEventListener('change',event=>{if(event.target.name!=='file-type')return;if(event.target.checked)state.types.add(event.target.value);else state.types.delete(event.target.value);if(state.kind!=='portfolio')state.kind='files';render();});
-$('#folder').addEventListener('change',event=>{state.folder=event.target.value;if(state.folder!=='all'&&(state.kind!=='portfolio'||!isPortfolioFile(state.folder+'/')))state.kind='files';render();});
+$('#file-types').addEventListener('change',event=>{if(event.target.name!=='file-type')return;if(event.target.checked)state.types.add(event.target.value);else state.types.delete(event.target.value);if(state.kind!=='portfolio')selectKind('files');render();});
+$('#folder').addEventListener('change',event=>{state.folder=event.target.value;if(state.folder!=='all'&&(state.kind!=='portfolio'||!isPortfolioFile(state.folder+'/')))selectKind('files');render();});
+$('#milestone')?.addEventListener('change',event=>{state.milestone=event.target.value;if(state.milestone!=='all')state.kind='tasks';render();});
 $('#sort').addEventListener('change',event=>{state.sort=event.target.value;render();});
 $('#reset').addEventListener('click',reset);$('#empty-reset').addEventListener('click',reset);$('#refresh').addEventListener('click',refresh);
 $('#toggle-filters').addEventListener('click',()=>{const expanded=$('.filters').classList.toggle('filters-open');$('#toggle-filters').setAttribute('aria-expanded',expanded);$('#toggle-filters').textContent=expanded?'Hide filters':'Show filters';});
@@ -226,6 +247,6 @@ $('#results').addEventListener('click',event=>{const button=event.target.closest
 $('#close-preview').addEventListener('click',()=>$('#preview').close());$('#preview').addEventListener('close',()=>lastFocused?.focus());
 $('#preview').addEventListener('click',event=>{if(event.target!==$('#preview'))return;const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();});
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('#preview').open){event.preventDefault();$('#search').focus();}});
-let initial=window.REPOSITORY_SNAPSHOT;
-try{const cache=JSON.parse(sessionStorage.getItem('dam-repository-data-v2'));if(cache?.repository?.owner===REPO.owner&&cache?.repository?.name===REPO.name&&Array.isArray(cache.files)&&Array.isArray(cache.tasks)&&cache.capturedAt>initial.capturedAt)initial=cache;}catch{}
+let initial=window.REPOSITORY_SNAPSHOT || {repository:{...REPO,url:repoUrl},capturedAt:new Date(0).toISOString(),files:[],tasks:[]};
+try{const cache=JSON.parse(sessionStorage.getItem(CACHE_KEY));if(cache?.repository?.owner===REPO.owner&&cache?.repository?.name===REPO.name&&Array.isArray(cache.files)&&Array.isArray(cache.tasks)&&cache.capturedAt>initial.capturedAt)initial=cache;}catch{}
 applyData(initial);$('#connection').textContent=`Saved repository data · ${dateLabel(initial.capturedAt)}`;refresh();

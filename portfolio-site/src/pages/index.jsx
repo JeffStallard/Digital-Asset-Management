@@ -11,7 +11,7 @@ const certifications = [
 const areas = [
   {title: 'About', detail: 'Career background and approach to technical communication.', to: '/about/'},
   {title: 'Resume', detail: 'Experience, skills, education, and professional credentials.', href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf'},
-  {title: 'Portfolio', detail: 'Online help, installation documentation, release notes, and a live repository project.', to: '/portfolio/'},
+  {title: 'Portfolio', detail: 'Online help, installation documentation, release notes, and live repository projects.', to: '/portfolio/'},
   {title: 'Blog', detail: 'Notes on writing, information architecture, and documentation practices.', to: '/blog/'},
 ];
 

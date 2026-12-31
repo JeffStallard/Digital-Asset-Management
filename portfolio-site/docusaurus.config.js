@@ -35,7 +35,10 @@ const config = {
         {href: 'https://jeffstallard.github.io/Digital-Asset-Management/resume/Jeffrey%20M%20Stallard%20Resume.pdf', label: 'Resume', position: 'left'},
         {to: '/portfolio/', label: 'Portfolio', position: 'left'},
         {to: '/blog/', label: 'Blog', position: 'left'},
-        {href: 'https://jeffstallard.github.io/Digital-Asset-Management/', label: 'Repository Explorer', position: 'right'},
+        {type: 'dropdown', label: 'Repository Explorers', position: 'right', items: [
+          {href: 'https://jeffstallard.github.io/Digital-Asset-Management/', label: 'Digital Asset Management'},
+          {href: 'https://jeffstallard.github.io/Perryville/', label: 'Perryville'},
+        ]},
       ],
     },
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
@@ -47,7 +50,8 @@ const config = {
           {label: 'Portfolio', to: '/portfolio/'}, {label: 'Blog', to: '/blog/'}, {label: 'Site Map', href: 'https://jeffstallard.github.io/Digital-Asset-Management/site-map.html'},
         ]},
         {title: 'Project', items: [
-          {label: 'Repository Explorer', href: 'https://jeffstallard.github.io/Digital-Asset-Management/'},
+          {label: 'Digital Asset Management Explorer', href: 'https://jeffstallard.github.io/Digital-Asset-Management/'},
+          {label: 'Perryville Explorer', href: 'https://jeffstallard.github.io/Perryville/'},
           {label: 'GitHub', href: 'https://github.com/JeffStallard/Digital-Asset-Management'},
         ]},
       ],

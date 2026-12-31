@@ -10,7 +10,7 @@ Browse live project tasks and repository files, search issue descriptions and su
 
 The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Portfolio assets in portfolio-site/src/Portfolio are included; other website source files in docs are excluded from browsing.
 
-The Explorer source is in [docs](docs/). The separate [Docusaurus portfolio source](portfolio-site/) includes About, Resume, Portfolio, and Blog pages. See its README for setup and GitHub Pages deployment instructions. The custom publishing workflow preserves the Explorer at its existing URL and adds the portfolio under `/portfolio-site/`.
+The Explorer source is in [docs](docs/). The reusable JavaScript engine reads repository-specific identity, file scope, and optional features from `docs/config.js`. The Perryville project uses the same engine with its own configuration and milestone filter. The [Perryville Explorer](https://jeffstallard.github.io/Perryville/) is published independently. The separate [Docusaurus portfolio source](portfolio-site/) includes About, Resume, Portfolio, and Blog pages. See its README for setup and GitHub Pages deployment instructions. The custom publishing workflow preserves the Explorer at its existing URL and adds the portfolio under `/portfolio-site/`.
 
 ## Manage the work
 
