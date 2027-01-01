@@ -1,4 +1,4 @@
-name: Build and publish DAM Explorer
+name: Build and publish Documentation Engineering Explorer
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dam-explorer-${{ github.ref }}
+  group: doc-engineering-explorer-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -23,7 +23,7 @@ jobs:
           node --input-type=module --check < docs/app.js
           node --check docs/config.js
           node --check docs/snapshot.js
-      - name: Assemble DAM Explorer and legacy asset copies
+      - name: Assemble Documentation Engineering Explorer and legacy asset copies
         run: |
           mkdir -p _site
           cp -a docs/. _site/
