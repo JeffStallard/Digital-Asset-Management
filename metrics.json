@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "latest": {
+    "generated_at": "2027-01-01T12:28:05Z",
+    "repositories": [
+      {
+        "name": "Portfolio",
+        "url": "https://github.com/JeffStallard/Portfolio",
+        "documentation_files": 11,
+        "issues": {
+          "open": 0,
+          "closed_last_30_days": 1,
+          "older_than_30_days": 0,
+          "median_open_age_days": null
+        },
+        "pull_requests": {
+          "open": 1,
+          "merged_last_30_days": 5
+        },
+        "qa": {
+          "review_pending": true,
+          "review_log_url": "https://github.com/JeffStallard/Portfolio/issues/1",
+          "latest_run": {
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-01T12:27:06Z",
+            "url": "https://github.com/JeffStallard/Portfolio/actions/runs/53138313697",
+            "branch": "content"
+          }
+        },
+        "publishing": {
+          "latest_run": {
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-01T04:19:17Z",
+            "url": "https://github.com/JeffStallard/Portfolio/actions/runs/53087559174",
+            "branch": "main"
+          },
+          "completed_last_30_days": 5,
+          "successful_last_30_days": 5
+        }
+      },
+      {
+        "name": "Doc-Engineering",
+        "url": "https://github.com/JeffStallard/Doc-Engineering",
+        "documentation_files": 3,
+        "issues": {
+          "open": 13,
+          "closed_last_30_days": 46,
+          "older_than_30_days": 9,
+          "median_open_age_days": 30.7
+        },
+        "pull_requests": {
+          "open": 0,
+          "merged_last_30_days": 39
+        },
+        "qa": {
+          "review_pending": true,
+          "review_log_url": "https://github.com/JeffStallard/Doc-Engineering/issues/97",
+          "latest_run": {
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-01T12:27:04Z",
+            "url": "https://github.com/JeffStallard/Doc-Engineering/actions/runs/53138310388",
+            "branch": "content"
+          }
+        },
+        "publishing": {
+          "latest_run": {
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2027-01-01T12:27:52Z",
+            "url": "https://github.com/JeffStallard/Doc-Engineering/actions/runs/53138394287",
+            "branch": "main"
+          },
+          "completed_last_30_days": 5,
+          "successful_last_30_days": 5
+        }
+      },
+      {
+        "name": "Perryville",
+        "url": "https://github.com/JeffStallard/Perryville",
+        "documentation_files": 2,
+        "issues": {
+          "open": 14,
+          "closed_last_30_days": 4,
+          "older_than_30_days": 0,
+          "median_open_age_days": 0.8
+        },
+        "pull_requests": {
+          "open": 0,
+          "merged_last_30_days": 3
+        },
+        "qa": {
+          "review_pending": true,
+          "review_log_url": "https://github.com/JeffStallard/Perryville/issues/18",
+          "latest_run": {
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-01T02:05:32Z",
+            "url": "https://github.com/JeffStallard/Perryville/actions/runs/53073403549",
+            "branch": "content"
+          }
+        },
+        "publishing": {
+          "latest_run": {
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-01T02:05:30Z",
+            "url": "https://github.com/JeffStallard/Perryville/actions/runs/53073399957",
+            "branch": "main"
+          },
+          "completed_last_30_days": 5,
+          "successful_last_30_days": 5
+        }
+      },
+      {
+        "name": "Documentation-Pipeline",
+        "url": "https://github.com/JeffStallard/Documentation-Pipeline",
+        "documentation_files": 1,
+        "issues": {
+          "open": 2,
+          "closed_last_30_days": 0,
+          "older_than_30_days": 0,
+          "median_open_age_days": 0.7
+        },
+        "pull_requests": {
+          "open": 0,
+          "merged_last_30_days": 3
+        },
+        "qa": null,
+        "publishing": null
+      }
+    ]
+  },
+  "history": [
+    {
+      "generated_at": "2027-01-01T12:28:05Z",
+      "repositories": [
+        {
+          "name": "Portfolio",
+          "url": "https://github.com/JeffStallard/Portfolio",
+          "documentation_files": 11,
+          "issues": {
+            "open": 0,
+            "closed_last_30_days": 1,
+            "older_than_30_days": 0,
+            "median_open_age_days": null
+          },
+          "pull_requests": {
+            "open": 1,
+            "merged_last_30_days": 5
+          },
+          "qa": {
+            "review_pending": true,
+            "review_log_url": "https://github.com/JeffStallard/Portfolio/issues/1",
+            "latest_run": {
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2027-01-01T12:27:06Z",
+              "url": "https://github.com/JeffStallard/Portfolio/actions/runs/53138313697",
+              "branch": "content"
+            }
+          },
+          "publishing": {
+            "latest_run": {
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2027-01-01T04:19:17Z",
+              "url": "https://github.com/JeffStallard/Portfolio/actions/runs/53087559174",
+              "branch": "main"
+            },
+            "completed_last_30_days": 5,
+            "successful_last_30_days": 5
+          }
+        },
+        {
+          "name": "Doc-Engineering",
+          "url": "https://github.com/JeffStallard/Doc-Engineering",
+          "documentation_files": 3,
+          "issues": {
+            "open": 13,
+            "closed_last_30_days": 46,
+            "older_than_30_days": 9,
+            "median_open_age_days": 30.7
+          },
+          "pull_requests": {
+            "open": 0,
+            "merged_last_30_days": 39
+          },
+          "qa": {
+            "review_pending": true,
+            "review_log_url": "https://github.com/JeffStallard/Doc-Engineering/issues/97",
+            "latest_run": {
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2027-01-01T12:27:04Z",
+              "url": "https://github.com/JeffStallard/Doc-Engineering/actions/runs/53138310388",
+              "branch": "content"
+            }
+          },
+          "publishing": {
+            "latest_run": {
+              "status": "in_progress",
+              "conclusion": null,
+              "created_at": "2027-01-01T12:27:52Z",
+              "url": "https://github.com/JeffStallard/Doc-Engineering/actions/runs/53138394287",
+              "branch": "main"
+            },
+            "completed_last_30_days": 5,
+            "successful_last_30_days": 5
+          }
+        },
+        {
+          "name": "Perryville",
+          "url": "https://github.com/JeffStallard/Perryville",
+          "documentation_files": 2,
+          "issues": {
+            "open": 14,
+            "closed_last_30_days": 4,
+            "older_than_30_days": 0,
+            "median_open_age_days": 0.8
+          },
+          "pull_requests": {
+            "open": 0,
+            "merged_last_30_days": 3
+          },
+          "qa": {
+            "review_pending": true,
+            "review_log_url": "https://github.com/JeffStallard/Perryville/issues/18",
+            "latest_run": {
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2027-01-01T02:05:32Z",
+              "url": "https://github.com/JeffStallard/Perryville/actions/runs/53073403549",
+              "branch": "content"
+            }
+          },
+          "publishing": {
+            "latest_run": {
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2027-01-01T02:05:30Z",
+              "url": "https://github.com/JeffStallard/Perryville/actions/runs/53073399957",
+              "branch": "main"
+            },
+            "completed_last_30_days": 5,
+            "successful_last_30_days": 5
+          }
+        },
+        {
+          "name": "Documentation-Pipeline",
+          "url": "https://github.com/JeffStallard/Documentation-Pipeline",
+          "documentation_files": 1,
+          "issues": {
+            "open": 2,
+            "closed_last_30_days": 0,
+            "older_than_30_days": 0,
+            "median_open_age_days": 0.7
+          },
+          "pull_requests": {
+            "open": 0,
+            "merged_last_30_days": 3
+          },
+          "qa": null,
+          "publishing": null
+        }
+      ]
+    }
+  ]
+}
