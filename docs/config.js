@@ -16,7 +16,7 @@ window.EXPLORER_CONFIG = {
     ".gitignore"
   ],
   "showMilestones": false,
-  "coverageNote": "Portfolio files are included; website source files are excluded.",
+  "coverageNote": "Archived portfolio sample files are included; Explorer website source files are excluded.",
   "fileSummaries": [
     {
       "path": "README.md",

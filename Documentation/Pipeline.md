@@ -1,5 +1,7 @@
 # Pipeline
 
+The Digital Asset Management repository independently builds and publishes the [DAM Repository Explorer](https://jeffstallard.github.io/Digital-Asset-Management/). The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is maintained and published by the separate [Portfolio repository](https://github.com/JeffStallard/Portfolio). Updating DAM does not redeploy the portfolio. Follow the [Portfolio publishing pipeline](https://github.com/JeffStallard/Portfolio/blob/main/Documentation/Pipeline.md) when featured project descriptions, writing samples, the blog or other website content changes.
+
 ## Shared pipeline
 
 This project follows the [shared documentation lifecycle and editorial governance](https://github.com/JeffStallard/Documentation-Pipeline/blob/c68525694a14ed3f816f7d90d39385ee4cd829f6/Documentation/Lifecycle.md). Its QA workflow calls the reusable workflow in that repository at an immutable commit SHA. Project-specific scan paths, editorial and Markdown configuration, QA review issue, publishing workflow, and branch governance remain local.
@@ -31,7 +33,7 @@ To upgrade the common QA implementation, update the pinned SHA in `.github/workf
 ## Branches
 
 - **`main` - Production.** Contains approved content and the source for your published website.
-- **`content` - Development and staging.** Contains new articles, revised documentation, portfolio additions, and other changes being prepared for publication.
+- **`content` - Development and staging.** Contains new project content, revised documentation, Explorer changes, and other changes being prepared for publication.
 
 The important distinction is that committing content and publishing content become two separate activities. I can commit changes to the `content` branch as often as I want without affecting my production website.
 
@@ -39,7 +41,7 @@ The important distinction is that committing content and publishing content beco
 
 ### Stage 1 - Planning
 
-Create a GitHub Issue to track the article, and manage it through your existing project board.
+Create a GitHub Issue to track the change, and manage it through your existing project board.
 
 If no project board is available, track the work using GitHub Issues.
 
@@ -47,11 +49,11 @@ If no project board is available, track the work using GitHub Issues.
 
 Switch to the `content` branch before editing or uploading any files.
 
-Create your article and commit it to `content`. Refine and recommit as necessary.
+Make your project changes and commit them to `content`. Refine and recommit as necessary.
 
 ### Stage 3 - Review automated QA findings
 
-The Documentation Quality Assurance workflow runs automatically when you commit to `content` and when you create or update a pull request targeting `main`. Review the results before merging, even if the workflow succeeds. QA findings are advisory.
+QA scans project documentation under `Documentation/`. The Documentation Quality Assurance workflow runs automatically when you commit to `content` and when you create or update a pull request targeting `main`. Review the results before merging, even if the workflow succeeds. QA findings are advisory.
 
 #### Review and acknowledge the permanent QA log
 
@@ -88,7 +90,7 @@ If the content isn't ready for final review, you can create a draft pull request
 
 ### Stage 5 - Review and validate
 
-The Documentation Quality Assurance workflow runs on commits to `content` and pull requests targeting `main`. Vale checks editorial style using Microsoft rules; Lychee checks external HTTP/HTTPS links; Markdownlint checks Markdown conventions. These checks are advisory. Review their logs and correct findings as appropriate. Docusaurus build validation runs on pull requests and must succeed for deployment. Review the following before publishing:
+The Documentation Quality Assurance workflow runs on commits to `content` and pull requests targeting `main`. Vale checks editorial style using Microsoft rules; Lychee checks external HTTP/HTTPS links; Markdownlint checks Markdown conventions. These checks are advisory. Review their logs and correct findings as appropriate. Explorer build validation runs on pull requests and must succeed for deployment. Review the following before publishing:
 
 - Technical and factual accuracy
 - Grammar, spelling, and clarity
@@ -97,7 +99,7 @@ The Documentation Quality Assurance workflow runs on commits to `content` and pu
 - Content organization and navigation
 - Image and PDF accessibility
 - Copyright and confidentiality
-- Successful Docusaurus build
+- Successful Explorer build
 
 > [!NOTE]
 > A successful build establishes that the website can be generated. It does not guarantee that the content is accurate or that every external link works.
@@ -106,11 +108,11 @@ The Documentation Quality Assurance workflow runs on commits to `content` and pu
 
 If a pull request build fails, do not merge until the cause has been corrected and a new build passes.
 
-1. Open the pull request's **Checks** tab, or open the repository's **Actions** tab and select the failed **Build and publish portfolio and explorer** run.
+1. Open the pull request's **Checks** tab, or open the repository's **Actions** tab and select the failed **Build and publish DAM Explorer** run.
 2. Open the failed job and expand the failed step. Read the actual error message rather than relying on the final exit code.
 3. Open [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml), select the run for the same pull request and revision, and wait for the **Consolidate QA reports** job to complete. See [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings) for detailed navigation.
 4. In the individual run, select **Summary** in the left sidebar above the jobs list, then consult the consolidated Vale, Lychee, and Markdownlint findings. Alternatively, scroll to **Artifacts** and download `documentation-qa-report.zip`, which contains `documentation-qa.md`. Individual reports remain available for troubleshooting. Reports are retained for 30 days.
-5. Correlate relevant findings with the build error. QA reports are advisory and do not replace the Docusaurus build logs; a successful QA workflow does not establish that the website builds successfully. If a report is unavailable, inspect the corresponding QA job logs.
+5. Correlate relevant findings with the build error. QA reports are advisory and do not replace the Explorer build logs; a successful QA workflow does not establish that the website builds successfully. If a report is unavailable, inspect the corresponding QA job logs.
 6. Correct the source on `content`, commit the changes, and review the new QA reports and build results before merging.
 
 Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication. Review the latest pull request report in [issue #97](https://github.com/JeffStallard/Digital-Asset-Management/issues/97) and close the issue to acknowledge outstanding reports before merging.
@@ -132,11 +134,11 @@ Once you're satisfied:
 
 #### Automated publication
 
-After a merge to `main`, the publishing workflow builds Docusaurus, assembles the Repository Explorer, generates PDF thumbnails, and generates both a human-readable site map (`site-map.html`) and an XML sitemap (`sitemap.xml`) from the assembled production files. Both websites are deployed together to GitHub Pages. The human-readable map is linked from the portfolio footer and Explorer navigation. The XML map contains public site URLs, not external GitHub resources.
+After a merge to `main`, the publishing workflow validates JavaScript, assembles the Repository Explorer, generates legacy PDF thumbnails and redirects, and writes HTML and XML site maps. It deploys the DAM Explorer independently to GitHub Pages. Previously published portfolio page URLs redirect to the Portfolio repository's website; legacy sample and resume URLs remain available. The live portfolio is not rebuilt.
 
 ### Stage 7 - Verify production
 
-After successful deployment, visually inspect both published websites, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
+After successful deployment, visually inspect the DAM Explorer, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
 
 ### Stage 8 - Maintain the content branch
 
@@ -149,7 +151,7 @@ If it falls behind, merge `main` back into `content`. You can do this using GitH
 Also, disable automatic deletion of head branches under your repository's pull request settings if that option is enabled.
 
 > [!WARNING]
-> Your repository is public, so unpublished content committed to `content` is still publicly accessible through GitHub. It simply won't appear on the published Docusaurus website. Never use the branch to store confidential material.
+> Your repository is public, so unpublished content committed to `content` is still publicly accessible through GitHub. It simply won't appear on the published Explorer. Never use the branch to store confidential material.
 
 ## Administration and Governance
 
@@ -185,9 +187,9 @@ Maintain this document (`Documentation/Pipeline.md`) as the publishing process e
 | Content planning | Issues and project board |
 | Authoring | Markdown and MDX |
 | Version control | Git branch and commit strategy |
-| Quality assurance | Manual review, Vale, Lychee, Markdownlint, Docusaurus build validation, and permanent QA review log (issue #97) |
+| Quality assurance | Manual review, Vale, Lychee, Markdownlint, Explorer build validation, and permanent QA review log (issue #97) |
 | Change approval | Pull requests |
-| Publication | GitHub Actions and GitHub Pages; both websites, PDF thumbnails, and generated site maps |
+| Publication | GitHub Actions and GitHub Pages; DAM Explorer, archived PDF thumbnails, redirects, and generated site maps |
 | Maintenance | Revisions, corrections, and retirement |
 | Traceability | Issues, commits, pull request history, and persistent QA reports and acknowledgment history |
 
@@ -204,7 +206,7 @@ To keep myself straight, these are the concepts I'll be working with:
 - **Pull** - Retrieve and integrate changes from GitHub into your local repository.
 - **Pull Request (PR)** - A formal proposal to incorporate changes from one branch into another.
 - **Merge** - Incorporate changes from one branch into another.
-- **Build** - Convert Docusaurus source files into a functional website.
+- **Build** - Validate and assemble Explorer source files into a functional website.
 - **Deployment** - Publish the generated website.
 - **CI** - Continuous Integration: automatically validating changes.
 - **CD** - Continuous Delivery or Deployment: preparing or publishing validated changes.
