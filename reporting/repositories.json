@@ -1,0 +1,43 @@
+{
+  "repositories": [
+    {
+      "name": "Portfolio",
+      "docs": [
+        "Documentation",
+        "portfolio-site/src/pages",
+        "portfolio-site/blog"
+      ],
+      "qaIssue": 1,
+      "qaWorkflow": "documentation-qa.yml",
+      "publishWorkflow": "publish-portfolio.yml"
+    },
+    {
+      "name": "Doc-Engineering",
+      "docs": [
+        "Documentation"
+      ],
+      "qaIssue": 97,
+      "qaWorkflow": "documentation-qa.yml",
+      "publishWorkflow": "publish-explorer.yml"
+    },
+    {
+      "name": "Perryville",
+      "docs": [
+        "Documentation",
+        "help"
+      ],
+      "qaIssue": 18,
+      "qaWorkflow": "documentation-qa.yml",
+      "publishWorkflow": "publish-explorer.yml"
+    },
+    {
+      "name": "Documentation-Pipeline",
+      "docs": [
+        "Documentation"
+      ],
+      "qaIssue": null,
+      "qaWorkflow": null,
+      "publishWorkflow": null
+    }
+  ]
+}

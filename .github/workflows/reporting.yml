@@ -1,0 +1,65 @@
+name: Collect documentation reporting metrics
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'reporting/**'
+      - '.github/workflows/reporting.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'reporting/**'
+      - '.github/workflows/reporting.yml'
+permissions:
+  contents: read
+concurrency:
+  group: reporting-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test reporting calculations
+        run: python3 -m unittest discover -s reporting -p 'test_*.py'
+  collect:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare dedicated reporting-data branch
+        run: |
+          output="$RUNNER_TEMP/reporting-data"
+          if git ls-remote --exit-code --heads origin reporting-data; then
+            git fetch origin refs/heads/reporting-data:refs/remotes/origin/reporting-data
+            git worktree add --detach "$output" refs/remotes/origin/reporting-data
+          else
+            code=$?
+            test "$code" -eq 2
+            git worktree add --detach "$output" HEAD
+            git -C "$output" switch --orphan reporting-data
+          fi
+      - name: Collect public repository metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 reporting/collect_metrics.py --output "$RUNNER_TEMP/reporting-data/metrics.json"
+      - name: Publish daily data snapshot
+        run: |
+          cd "$RUNNER_TEMP/reporting-data"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Refresh documentation reporting metrics"
+          git push origin HEAD:refs/heads/reporting-data
