@@ -56,7 +56,7 @@ The full lifecycle below also covers planning before authoring, production verif
 
 The publish-enabled repositories use GitHub Actions and GitHub Pages. Only Portfolio uses Docusaurus. Each featured project retains its own source, branches, QA review log, build workflow, and deployment destination. The public Portfolio website links to the independently published projects; it does not rebuild them. A project merge therefore does not trigger a Portfolio deployment. In the normal workflow, only merging changes into Portfolio's `main` branch redeploys the Portfolio website.
 
-A planned Doc-Engineering reporting dashboard will collect cross-repository metrics independently of publishing. It is not a prerequisite for a build or deployment and is not yet part of this operational pipeline.
+The Doc-Engineering reporting workflow collects cross-repository metrics independently of publishing and publishes structured JSON to the dedicated `reporting-data` branch. Portfolio's Docusaurus dashboard retrieves that data when opened; daily reporting refreshes do not require a Portfolio build or deployment. Reporting is not a prerequisite for either repository's publishing workflow. See the [reporting implementation](../reporting/README.md) for metric definitions and maintenance.
 
 ## Branches
 
@@ -192,7 +192,7 @@ Once you've successfully tested the workflow, configure branch protection so you
 
    | Setting | Value |
    | --- | --- |
-   | Ruleset name | Production Content Governance |
+   | Ruleset name | Production Documentation Governance |
    | Enforcement status | Active |
    | Target branch | `main` |
    | Require a pull request before merging | Enabled |
