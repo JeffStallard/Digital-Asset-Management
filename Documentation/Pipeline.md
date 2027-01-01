@@ -12,6 +12,7 @@ To upgrade the common QA implementation, update the pinned SHA in `.github/workf
 
 ## Table of Contents
 
+- [Cross-repository publishing](#cross-repository-publishing)
 - [Branches](#branches)
 - [Publishing Lifecycle](#publishing-lifecycle)
   - [Stage 1 - Planning](#stage-1---planning)
@@ -32,12 +33,37 @@ To upgrade the common QA implementation, update the pinned SHA in `.github/workf
   - [Content governance](#content-governance)
 - [Terminology](#terminology)
 
+## Cross-repository publishing
+
+The infographic summarizes the normal publishing path for each publish-enabled repository:
+
+1. Commit changes to that repository's `content` branch.
+2. Run automated QA and review the findings.
+3. Open a pull request from `content` to `main`.
+4. Review the pull request QA report and confirm that the validation build succeeds.
+5. Merge the approved pull request into that same repository's `main` branch.
+6. Monitor the automatic production build and deployment, then verify the published result.
+
+The full lifecycle below also covers planning before authoring, production verification, and maintenance of the permanent `content` branch.
+
+| Repository | Build and deployment destination |
+| --- | --- |
+| [Portfolio](https://github.com/JeffStallard/Portfolio) | Docusaurus builds and publishes the [public Portfolio website](https://jeffstallard.github.io/Portfolio/). |
+| [Doc-Engineering](https://github.com/JeffStallard/Doc-Engineering) | Validates and assembles the HTML, CSS, and JavaScript [Doc-Engineering Repo Explorer](https://jeffstallard.github.io/Doc-Engineering/). |
+| [Perryville](https://github.com/JeffStallard/Perryville) | Validates and assembles the HTML, CSS, and JavaScript [Perryville Repo Explorer](https://jeffstallard.github.io/Perryville/). |
+| ...future projects | Publish their own Repo Explorers or other project outputs when an independent publishing workflow is configured. |
+| [Documentation-Pipeline](https://github.com/JeffStallard/Documentation-Pipeline) | Supplies reusable QA and lifecycle guidance; it does not deploy a website. |
+
+The publish-enabled repositories use GitHub Actions and GitHub Pages. Only Portfolio uses Docusaurus. Each featured project retains its own source, branches, QA review log, build workflow, and deployment destination. The public Portfolio website links to the independently published projects; it does not rebuild them. A project merge therefore does not trigger a Portfolio deployment. In the normal workflow, only merging changes into Portfolio's `main` branch redeploys the Portfolio website.
+
+A planned Doc-Engineering reporting dashboard will collect cross-repository metrics independently of publishing. It is not a prerequisite for a build or deployment and is not yet part of this operational pipeline.
+
 ## Branches
 
-- **`main` - Production.** Contains approved content and the source for your published website.
+- **`main` - Production.** Contains approved project content and the source for this repository's independently published Repo Explorer.
 - **`content` - Development and staging.** Contains new project content, revised documentation, Explorer changes, and other changes being prepared for publication.
 
-The important distinction is that committing content and publishing content become two separate activities. I can commit changes to the `content` branch as often as I want without affecting my production website.
+Committing content and publishing content are separate activities. You can commit changes to `content` as often as needed without deploying the production Repo Explorer.
 
 ## Publishing Lifecycle
 
@@ -92,7 +118,7 @@ If the content isn't ready for final review, you can create a draft pull request
 
 ### Stage 5 - Review and validate
 
-The Documentation Quality Assurance workflow runs on commits to `content` and pull requests targeting `main`. Vale checks editorial style using Microsoft rules; Lychee checks external HTTP/HTTPS links; Markdownlint checks Markdown conventions. These checks are advisory. Review their logs and correct findings as appropriate. Explorer build validation runs on pull requests and must succeed for deployment. Review the following before publishing:
+The Documentation Quality Assurance workflow runs on commits to `content` and pull requests targeting `main`. Vale checks editorial style using Microsoft rules; Lychee checks external HTTP/HTTPS links; Markdownlint checks Markdown conventions. These checks are advisory. Review their logs and correct findings as appropriate. The publishing workflow also validates and assembles the Repo Explorer on pull requests targeting `main`, but skips production deployment. As a review checkpoint, require the pull request build to succeed before merging. The separate production build must succeed before deployment can proceed. Review the following before publishing:
 
 - Technical and factual accuracy
 - Grammar, spelling, and clarity
@@ -123,8 +149,8 @@ Review the consolidated report even when the build passes, since advisory findin
 
 Once you're satisfied:
 
-1. Open the pull request.
-2. Verify that the automated build passed.
+1. Open the pull request for the repository you are publishing.
+2. Verify that the automated pull request build passed and review the advisory QA report.
 3. Click **Merge pull request**.
 4. Confirm the merge.
 5. Monitor GitHub Actions.
@@ -136,11 +162,11 @@ Once you're satisfied:
 
 #### Automated publication
 
-After a merge to `main`, the publishing workflow validates JavaScript, assembles the Repository Explorer, generates legacy PDF thumbnails and redirects, and writes HTML and XML site maps. It deploys the Documentation Engineering Explorer independently to GitHub Pages. Former portfolio routes under the new Doc-Engineering Pages address redirect to the Portfolio website. The previous Digital-Asset-Management Pages address is not automatically redirected by GitHub. Sample and resume compatibility copies remain available at the new address. The live portfolio is not rebuilt.
+A merge into Doc-Engineering's `main` branch triggers the production build through GitHub Actions. The publishing workflow validates JavaScript, assembles the Repo Explorer, generates legacy PDF thumbnails and redirects, and writes HTML and XML site maps. Only after the production build succeeds does the deployment job publish the Doc-Engineering Repo Explorer independently to GitHub Pages. Former portfolio routes under the new Doc-Engineering Pages address redirect to the Portfolio website. The previous Digital-Asset-Management Pages address is not automatically redirected by GitHub. Sample and resume compatibility copies remain available at the new address. The live Portfolio website and Perryville Repo Explorer are not rebuilt. The publishing workflow also supports manual dispatch; a direct push to `main` can trigger a deployment, so use the documented pull request process for normal publication.
 
 ### Stage 7 - Verify production
 
-After successful deployment, visually inspect the Documentation Engineering Explorer, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
+After successful deployment, visually inspect the Doc-Engineering Repo Explorer, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
 
 ### Stage 8 - Maintain the content branch
 
@@ -208,7 +234,7 @@ To keep myself straight, these are the concepts I'll be working with:
 - **Pull** - Retrieve and integrate changes from GitHub into your local repository.
 - **Pull Request (PR)** - A formal proposal to incorporate changes from one branch into another.
 - **Merge** - Incorporate changes from one branch into another.
-- **Build** - Validate and assemble Explorer source files into a functional website.
-- **Deployment** - Publish the generated website.
+- **Build** - Validate and assemble the source files into a publishable output. Doc-Engineering and Perryville build their Repo Explorers; Portfolio builds its Docusaurus website.
+- **Deployment** - Publish the generated output to the corresponding repository's GitHub Pages site.
 - **CI** - Continuous Integration: automatically validating changes.
 - **CD** - Continuous Delivery or Deployment: preparing or publishing validated changes.
