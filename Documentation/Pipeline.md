@@ -1,5 +1,7 @@
 # Pipeline
 
+![Pipeline](pipeline.png)
+
 The Documentation Engineering repository independently builds and publishes the [Documentation Engineering Repository Explorer](https://jeffstallard.github.io/Doc-Engineering/). The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is maintained and published by the separate [Portfolio repository](https://github.com/JeffStallard/Portfolio). Updating Documentation Engineering does not redeploy the portfolio. Follow the [Portfolio publishing pipeline](https://github.com/JeffStallard/Portfolio/blob/main/Documentation/Pipeline.md) when featured project descriptions, writing samples, the blog or other website content changes.
 
 ## Shared pipeline
