@@ -15,7 +15,7 @@ jobs:
       issues: write
     uses: JeffStallard/Documentation-Pipeline/.github/workflows/documentation-qa.yml@c68525694a14ed3f816f7d90d39385ee4cd829f6
     with:
-      source-dirs: '["portfolio-site/src/pages","portfolio-site/blog"]'
-      lychee-args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 "portfolio-site/src/pages/**/*.md" "portfolio-site/blog/**/*.md"'
+      source-dirs: '["Documentation"]'
+      lychee-args: '--no-progress --scheme https --scheme http --max-retries 2 --timeout 20 "Documentation/**/*.md"'
       qa-issue: '97'
       topic-visual-check: false
