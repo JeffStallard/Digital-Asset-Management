@@ -1,6 +1,6 @@
 # Pipeline
 
-The Digital Asset Management repository independently builds and publishes the [DAM Repository Explorer](https://jeffstallard.github.io/Digital-Asset-Management/). The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is maintained and published by the separate [Portfolio repository](https://github.com/JeffStallard/Portfolio). Updating DAM does not redeploy the portfolio. Follow the [Portfolio publishing pipeline](https://github.com/JeffStallard/Portfolio/blob/main/Documentation/Pipeline.md) when featured project descriptions, writing samples, the blog or other website content changes.
+The Documentation Engineering repository independently builds and publishes the [Documentation Engineering Repository Explorer](https://jeffstallard.github.io/Doc-Engineering/). The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is maintained and published by the separate [Portfolio repository](https://github.com/JeffStallard/Portfolio). Updating Documentation Engineering does not redeploy the portfolio. Follow the [Portfolio publishing pipeline](https://github.com/JeffStallard/Portfolio/blob/main/Documentation/Pipeline.md) when featured project descriptions, writing samples, the blog or other website content changes.
 
 ## Shared pipeline
 
@@ -57,7 +57,7 @@ QA scans project documentation under `Documentation/`. The Documentation Quality
 
 #### Review and acknowledge the permanent QA log
 
-1. Open [Documentation QA - Review Log (issue #97)](https://github.com/JeffStallard/Digital-Asset-Management/issues/97). Subscribe to the issue to receive GitHub notifications.
+1. Open [Documentation QA - Review Log (issue #97)](https://github.com/JeffStallard/Doc-Engineering/issues/97). Subscribe to the issue to receive GitHub notifications.
 2. After committing to `content`, wait for the QA workflow to consolidate the reports and complete the **Append report to permanent QA review issue** job.
 3. Automation appends the full consolidated report as a new comment (or multiple comments for a large report), identifies the revision and workflow run, and reopens the issue if closed.
 4. Review all outstanding reports, correct relevant findings on `content`, and review subsequent reports. Optionally record editorial decisions in an issue comment.
@@ -67,8 +67,8 @@ Previous reports remain in the issue after downloadable artifacts expire. Same-r
 
 #### Locate workflow summaries and downloadable reports
 
-1. Open the repository's [Actions tab](https://github.com/JeffStallard/Digital-Asset-Management/actions).
-2. In the left sidebar under **All workflows**, select [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml).
+1. Open the repository's [Actions tab](https://github.com/JeffStallard/Doc-Engineering/actions).
+2. In the left sidebar under **All workflows**, select [Documentation Quality Assurance](https://github.com/JeffStallard/Doc-Engineering/actions/workflows/documentation-qa.yml).
 3. Select the run corresponding to your commit or pull request revision. Check the branch, commit identifier, and run date.
 4. Wait for **Consolidate QA reports** and **Append report to permanent QA review issue** to complete (the latter is skipped for external fork pull requests). If posting fails, inspect that job's logs.
 5. Select **Summary** in the individual run's left sidebar, above the jobs list, and scroll down to review the consolidated findings.
@@ -108,14 +108,14 @@ The Documentation Quality Assurance workflow runs on commits to `content` and pu
 
 If a pull request build fails, do not merge until the cause has been corrected and a new build passes.
 
-1. Open the pull request's **Checks** tab, or open the repository's **Actions** tab and select the failed **Build and publish DAM Explorer** run.
+1. Open the pull request's **Checks** tab, or open the repository's **Actions** tab and select the failed **Build and publish Documentation Engineering Explorer** run.
 2. Open the failed job and expand the failed step. Read the actual error message rather than relying on the final exit code.
-3. Open [Documentation Quality Assurance](https://github.com/JeffStallard/Digital-Asset-Management/actions/workflows/documentation-qa.yml), select the run for the same pull request and revision, and wait for the **Consolidate QA reports** job to complete. See [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings) for detailed navigation.
+3. Open [Documentation Quality Assurance](https://github.com/JeffStallard/Doc-Engineering/actions/workflows/documentation-qa.yml), select the run for the same pull request and revision, and wait for the **Consolidate QA reports** job to complete. See [Stage 3 - Review automated QA findings](#stage-3---review-automated-qa-findings) for detailed navigation.
 4. In the individual run, select **Summary** in the left sidebar above the jobs list, then consult the consolidated Vale, Lychee, and Markdownlint findings. Alternatively, scroll to **Artifacts** and download `documentation-qa-report.zip`, which contains `documentation-qa.md`. Individual reports remain available for troubleshooting. Reports are retained for 30 days.
 5. Correlate relevant findings with the build error. QA reports are advisory and do not replace the Explorer build logs; a successful QA workflow does not establish that the website builds successfully. If a report is unavailable, inspect the corresponding QA job logs.
 6. Correct the source on `content`, commit the changes, and review the new QA reports and build results before merging.
 
-Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication. Review the latest pull request report in [issue #97](https://github.com/JeffStallard/Digital-Asset-Management/issues/97) and close the issue to acknowledge outstanding reports before merging.
+Review the consolidated report even when the build passes, since advisory findings do not necessarily block publication. Review the latest pull request report in [issue #97](https://github.com/JeffStallard/Doc-Engineering/issues/97) and close the issue to acknowledge outstanding reports before merging.
 
 ### Stage 6 - Merge and publish
 
@@ -134,11 +134,11 @@ Once you're satisfied:
 
 #### Automated publication
 
-After a merge to `main`, the publishing workflow validates JavaScript, assembles the Repository Explorer, generates legacy PDF thumbnails and redirects, and writes HTML and XML site maps. It deploys the DAM Explorer independently to GitHub Pages. Previously published portfolio page URLs redirect to the Portfolio repository's website; legacy sample and resume URLs remain available. The live portfolio is not rebuilt.
+After a merge to `main`, the publishing workflow validates JavaScript, assembles the Repository Explorer, generates legacy PDF thumbnails and redirects, and writes HTML and XML site maps. It deploys the Documentation Engineering Explorer independently to GitHub Pages. Former portfolio routes under the new Doc-Engineering Pages address redirect to the Portfolio website. The previous Digital-Asset-Management Pages address is not automatically redirected by GitHub. Sample and resume compatibility copies remain available at the new address. The live portfolio is not rebuilt.
 
 ### Stage 7 - Verify production
 
-After successful deployment, visually inspect the DAM Explorer, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
+After successful deployment, visually inspect the Documentation Engineering Explorer, including navigation, PDF thumbnails, and the HTML and XML site maps. There is no hosted staging preview. If corrections are needed, make them on `content` and repeat the publishing cycle. Close the associated issue after verification.
 
 ### Stage 8 - Maintain the content branch
 
@@ -189,7 +189,7 @@ Maintain this document (`Documentation/Pipeline.md`) as the publishing process e
 | Version control | Git branch and commit strategy |
 | Quality assurance | Manual review, Vale, Lychee, Markdownlint, Explorer build validation, and permanent QA review log (issue #97) |
 | Change approval | Pull requests |
-| Publication | GitHub Actions and GitHub Pages; DAM Explorer, archived PDF thumbnails, redirects, and generated site maps |
+| Publication | GitHub Actions and GitHub Pages; Documentation Engineering Explorer, archived PDF thumbnails, redirects, and generated site maps |
 | Maintenance | Revisions, corrections, and retirement |
 | Traceability | Issues, commits, pull request history, and persistent QA reports and acknowledgment history |
 

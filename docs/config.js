@@ -2,7 +2,7 @@
 window.EXPLORER_CONFIG = {
   "repository": {
     "owner": "JeffStallard",
-    "name": "Digital-Asset-Management",
+    "name": "Doc-Engineering",
     "branch": "main"
   },
   "portfolioPath": "portfolio-site/src/Portfolio",
