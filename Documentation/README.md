@@ -1,3 +1,3 @@
 # Documentation
 
-Documentation for the Digital Asset Management repository, including its taxonomy, content organization, and maintenance procedures.
+Documentation for the Documentation Engineering repository, including its taxonomy, content organization, and maintenance procedures.

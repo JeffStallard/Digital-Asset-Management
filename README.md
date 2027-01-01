@@ -1,16 +1,23 @@
-# Digital Asset Management
+# Documentation Engineering
 
-An information management portfolio project demonstrating content organization, taxonomy, search, migration, and repository maintenance.
+A documentation engineering workbench demonstrating content organization, taxonomy, search, migration, repository maintenance, and docs-as-code automation. Formerly Digital Asset Management.
+
+## Initial development priorities
+
+- **Single sourcing:** Design reusable content components, source-of-truth conventions, and a reproducible publishing process.
+- **Reporting dashboards:** Surface documentation quality, content health, and publishing status from repository and QA data.
+
+These are planned enhancements to the existing Repository Explorer and publishing workflow, not yet implemented.
 
 ## Browse and search
 
-Open the [Repository Explorer](https://jeffstallard.github.io/Digital-Asset-Management/).
+Open the [Repository Explorer](https://jeffstallard.github.io/Doc-Engineering/).
 
 Browse live project tasks and repository files, search issue descriptions and supported text file contents, and filter by open/closed state, file type, or folder. Select a result for a preview and a link to GitHub. Use the project board for workflow statuses and editing.
 
-The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Archived portfolio assets in `portfolio-site/src/Portfolio` remain included as a demonstration corpus and to preserve existing public links. Explorer website source in `docs` is excluded from browsing.
+The browser refreshes public GitHub data on load and when you select Refresh. If GitHub is unavailable or rate limited, it keeps a labeled snapshot available. PDF and Office files are searchable by filename; their contents are not indexed. Archived portfolio assets in `portfolio-site/src/Portfolio` remain included as a demonstration corpus and as legacy compatibility assets at the new site address. Explorer website source in `docs` is excluded from browsing.
 
-The Explorer source is in [docs](docs/). The reusable JavaScript engine reads repository-specific identity, file scope, and optional features from `docs/config.js`. The Perryville project uses the same engine with its own configuration and milestone filter. The [Perryville Explorer](https://jeffstallard.github.io/Perryville/) is published independently. The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is independently maintained in the [Portfolio repository](https://github.com/JeffStallard/Portfolio). DAM publishes only its Explorer, legacy asset copies, and redirects for former portfolio URLs. To change the professional portfolio or blog, edit the Portfolio repository; a DAM deployment no longer deploys it.
+The Explorer source is in [docs](docs/). The reusable JavaScript engine reads repository-specific identity, file scope, and optional features from `docs/config.js`. The Perryville project uses the same engine with its own configuration and milestone filter. The [Perryville Explorer](https://jeffstallard.github.io/Perryville/) is published independently. The [professional portfolio](https://jeffstallard.github.io/Portfolio/) is independently maintained in the [Portfolio repository](https://github.com/JeffStallard/Portfolio). Documentation Engineering publishes its own Explorer and retained compatibility assets, with redirects under the current repository's Pages URL. The previous Digital-Asset-Management Pages URL is not automatically redirected by GitHub. To change the professional portfolio or blog, edit the Portfolio repository; a Documentation Engineering deployment no longer deploys it.
 
 ## Manage the work
 
