@@ -1,4 +1,4 @@
-name: Build and publish portfolio and explorer
+name: Build and publish DAM Explorer
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: portfolio-${{ github.ref }}
+  group: dam-explorer-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -18,20 +18,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: Install dependencies
-        working-directory: portfolio-site
+      - name: Validate Explorer JavaScript
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
-      - name: Build Docusaurus
-        working-directory: portfolio-site
-        run: npm run build
-      - name: Assemble both websites
+          node --input-type=module --check < docs/app.js
+          node --check docs/config.js
+          node --check docs/snapshot.js
+      - name: Assemble DAM Explorer and legacy asset copies
         run: |
-          mkdir -p _site/portfolio-site
+          mkdir -p _site
           cp -a docs/. _site/
           cp -a portfolio-site/src/Portfolio _site/Portfolio
           cp -a portfolio-site/src/resume _site/resume
-          cp -a portfolio-site/build/. _site/portfolio-site/
           touch _site/.nojekyll
           if ! command -v pdftoppm >/dev/null; then
             sudo apt-get update
@@ -42,12 +39,22 @@ jobs:
             test -s "${pdf%.pdf}.png"
           done
           test -f _site/index.html
-          test -f _site/portfolio-site/index.html
-          for page in about portfolio blog; do
-            test -f "_site/portfolio-site/$page/index.html"
-          done
+          test -s _site/app.js
+          test -s _site/config.js
+          test -s _site/snapshot.js
+          test -s "_site/resume/Jeffrey M Stallard Resume.pdf"
+      - name: Create redirects for the retired portfolio site
+        run: python3 scripts/build-legacy-redirects.py _site
       - name: Generate site maps
         run: python3 scripts/generate-sitemaps.py _site
+      - name: Verify assembled site
+        run: |
+          test -s _site/site-map.html
+          test -s _site/sitemap.xml
+          test -s _site/404.html
+          for page in '' about portfolio blog blog/archive blog/Rules blog/Taxonomy blog/Thrift blog/about-this-blog blog/branches blog/github-repo-explorer blog/mistakes blog/old-answer-to-new-question; do
+            grep -q 'https://jeffstallard.github.io/Portfolio/' "_site/portfolio-site/$page/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
